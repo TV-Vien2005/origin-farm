@@ -14,7 +14,7 @@
   <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
   <link rel="preload" as="image" href="images/logo.jpg" />
   <link rel="preload" as="image" href="images/hero-banner.jpg" />
-  <link rel="stylesheet" href="styles.css?v=20261229n" />
+  <link rel="stylesheet" href="styles.css?v=20261229q" />
 </head>
 <body>
   <!-- ==================== SLIM ROLE SWITCHER & DEMO GUIDE BAR ==================== -->
@@ -49,33 +49,35 @@
           </span>
         </a>
 
-        <!-- Location Selector (Nha Trang - Khánh Hòa) -->
-        <div class="header-location">
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-          <div class="loc-field">
-            <span>Giao lạnh tại Khánh Hòa:</span>
-            <select id="deliveryArea" aria-label="Chọn khu vực giao hàng tại Khánh Hòa">
-              <optgroup label="Nội thành TP. Nha Trang (Ship 15k • Freeship ≥ 250k)">
-                <option value="nt-vh">Nha Trang — P. Vĩnh Hải</option>
-                <option value="nt-vp">Nha Trang — P. Vĩnh Phước</option>
-                <option value="nt-lt">Nha Trang — P. Lộc Thọ</option>
-                <option value="nt-tl">Nha Trang — P. Tân Lập</option>
-                <option value="nt-ph">Nha Trang — P. Phước Hải</option>
-                <option value="nt-pl">Nha Trang — P. Phước Long</option>
-                <option value="nt-vn">Nha Trang — P. Vĩnh Nguyên</option>
-                <option value="nt-vdt">Nha Trang — KĐT Vĩnh Điềm Trung</option>
-                <option value="nt-vng">Nha Trang — Xã Vĩnh Ngọc</option>
-                <option value="nt-pho">Nha Trang — P. Phước Hòa</option>
-              </optgroup>
-              <optgroup label="Lân cận Khánh Hòa (Ship 25k • Freeship ≥ 400k)">
-                <option value="kh-dk">Khánh Hòa — H. Diên Khánh</option>
-                <option value="kh-cl">Khánh Hòa — H. Cam Lâm</option>
-                <option value="kh-nh">Khánh Hòa — TX. Ninh Hòa</option>
-                <option value="kh-cr">Khánh Hòa — TP. Cam Ranh</option>
-              </optgroup>
-            </select>
-          </div>
-        </div>
+        <!-- Modern Location Picker Trigger (Nha Trang - Khánh Hòa) -->
+        <button type="button" class="header-location loc-picker-trigger" id="locationPickerBtn" aria-label="Chọn khu vực giao lạnh tại Khánh Hòa">
+          <span class="loc-pin-badge">
+            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <span class="loc-field">
+            <span class="loc-kicker">Giao lạnh tại:</span>
+            <span class="loc-val-row">
+              <strong id="selectedAreaLabel">Nha Trang — P. Vĩnh Hải</strong>
+              <svg class="loc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </span>
+          <select id="deliveryArea" hidden aria-hidden="true">
+            <option value="nt-vh">Nha Trang — P. Vĩnh Hải</option>
+            <option value="nt-vp">Nha Trang — P. Vĩnh Phước</option>
+            <option value="nt-lt">Nha Trang — P. Lộc Thọ</option>
+            <option value="nt-tl">Nha Trang — P. Tân Lập</option>
+            <option value="nt-ph">Nha Trang — P. Phước Hải</option>
+            <option value="nt-pl">Nha Trang — P. Phước Long</option>
+            <option value="nt-vn">Nha Trang — P. Vĩnh Nguyên</option>
+            <option value="nt-vdt">Nha Trang — KĐT Vĩnh Điềm Trung</option>
+            <option value="nt-vng">Nha Trang — Xã Vĩnh Ngọc</option>
+            <option value="nt-pho">Nha Trang — P. Phước Hòa</option>
+            <option value="kh-dk">Khánh Hòa — H. Diên Khánh</option>
+            <option value="kh-cl">Khánh Hòa — H. Cam Lâm</option>
+            <option value="kh-nh">Khánh Hòa — TX. Ninh Hòa</option>
+            <option value="kh-cr">Khánh Hòa — TP. Cam Ranh</option>
+          </select>
+        </button>
 
         <!-- Search Bar with Live Autocomplete -->
         <div class="header-search-wrap" id="headerSearchWrap">
@@ -1524,9 +1526,38 @@
     </div>
   </div>
 
+  <!-- ==================== MODERN LOCATION PICKER MODAL ==================== -->
+  <div class="modal-backdrop" id="locationModalBackdrop" hidden>
+    <div class="modal-dialog modal-loc" role="dialog" aria-modal="true" aria-labelledby="locModalTitle">
+      <button type="button" class="modal-close" id="closeLocationModal" aria-label="Đóng">✕</button>
+      <div class="loc-modal-head">
+        <span class="loc-modal-ico">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        </span>
+        <div>
+          <h2 id="locModalTitle" class="loc-modal-title">Chọn khu vực giao chuỗi lạnh</h2>
+          <p class="small-muted" style="margin:2px 0 0;">Kho xuất hàng: <strong>28 Phạm Văn Đồng, P. Vĩnh Hải, TP. Nha Trang</strong> — tự tính thời gian &amp; phí ship theo khoảng cách.</p>
+        </div>
+      </div>
+
+      <div class="loc-search-bar">
+        <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="locSearchInput" placeholder="Tìm nhanh phường, xã, huyện (VD: Vĩnh Hải, Lộc Thọ, Diên Khánh...)" autocomplete="off" />
+      </div>
+
+      <div class="loc-zone-tabs" id="locZoneTabs">
+        <button type="button" class="loc-zone-tab active" data-loc-zone="all">Tất cả (14)</button>
+        <button type="button" class="loc-zone-tab" data-loc-zone="nt">Nội thành Nha Trang (10) • Ship 15k</button>
+        <button type="button" class="loc-zone-tab" data-loc-zone="kh">Lân cận Khánh Hòa (4) • Ship 25k</button>
+      </div>
+
+      <div class="loc-cards-grid" id="locCardsGrid"></div>
+    </div>
+  </div>
+
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
-  <script src="data.js?v=20261229p"></script>
-  <script src="app.js?v=20261229p"></script>
+  <script src="data.js?v=20261229q"></script>
+  <script src="app.js?v=20261229q"></script>
 </body>
 </html>

@@ -541,21 +541,112 @@
     return DATA.deliveryAreas.find((a) => a.id === id) || DATA.deliveryAreas[0];
   }
 
-  const deliveryAreaSelect = document.getElementById('deliveryArea');
-  if (deliveryAreaSelect) {
-    deliveryAreaSelect.value = state.deliveryAreaId || 'nt-vh';
-    deliveryAreaSelect.addEventListener('change', () => {
-      state.deliveryAreaId = deliveryAreaSelect.value;
-      saveState();
-      const area = getSelectedArea();
-      renderCartSummary();
-      renderCartDrawerBody();
-      if (currentProductId && document.getElementById('view-product-detail').classList.contains('active')) {
-        renderProductDetailPage(currentProductId);
-      }
+  let activeLocZone = 'all';
+
+  function syncLocationHeaderLabel() {
+    const area = getSelectedArea();
+    const lbl = document.getElementById('selectedAreaLabel');
+    if (lbl) lbl.textContent = area.label;
+    const sel = document.getElementById('deliveryArea');
+    if (sel) sel.value = area.id;
+  }
+
+  function selectDeliveryArea(areaId, announce = true) {
+    state.deliveryAreaId = areaId;
+    saveState();
+    syncLocationHeaderLabel();
+    const area = getSelectedArea();
+    renderCartSummary();
+    renderCartDrawerBody();
+    if (currentProductId && document.getElementById('view-product-detail').classList.contains('active')) {
+      renderProductDetailPage(currentProductId);
+    }
+    if (announce) {
       showToast(`Đã chọn giao tại ${area.label} (Cách kho ${area.distanceKm} km • ${area.eta} • Ship ${formatMoney(area.fee)}).`);
+    }
+  }
+
+  function renderLocationCards() {
+    const grid = document.getElementById('locCardsGrid');
+    if (!grid) return;
+    const q = normalizeVi(document.getElementById('locSearchInput')?.value || '');
+    const currentId = state.deliveryAreaId || 'nt-vh';
+
+    const list = DATA.deliveryAreas.filter((a) => {
+      const zoneOk =
+        activeLocZone === 'all' ||
+        (activeLocZone === 'nt' && a.id.startsWith('nt-')) ||
+        (activeLocZone === 'kh' && a.id.startsWith('kh-'));
+      if (!zoneOk) return false;
+      if (!q) return true;
+      return normalizeVi(`${a.label} ${a.zone} ${a.eta}`).includes(q);
+    });
+
+    if (list.length === 0) {
+      grid.innerHTML = '<div class="small-muted" style="grid-column:1/-1;text-align:center;padding:18px;">Không tìm thấy khu vực phù hợp tại Khánh Hòa.</div>';
+      return;
+    }
+
+    grid.innerHTML = list
+      .map((a) => {
+        const isAct = a.id === currentId;
+        return `
+          <button type="button" class="loc-card-btn ${isAct ? 'active' : ''}" data-pick-area="${a.id}">
+            <div class="loc-card-top">
+              <span class="loc-card-name">${escapeHtml(a.label)}</span>
+              ${isAct ? '<span class="loc-card-check">✓</span>' : ''}
+            </div>
+            <div class="loc-card-pills">
+              <span class="loc-eta-pill">${escapeHtml(a.eta)}</span>
+              <span class="loc-dist-pill">Cách kho ${a.distanceKm} km</span>
+            </div>
+            <div class="loc-card-foot">Phí giao lạnh: <strong>${formatMoney(a.fee)}</strong> • Freeship từ ${formatMoney(a.freeFrom)}</div>
+          </button>
+        `;
+      })
+      .join('');
+
+    grid.querySelectorAll('[data-pick-area]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectDeliveryArea(btn.dataset.pickArea, true);
+        document.getElementById('locationModalBackdrop').hidden = true;
+      });
     });
   }
+
+  function openLocationModal() {
+    const inp = document.getElementById('locSearchInput');
+    if (inp) inp.value = '';
+    renderLocationCards();
+    document.getElementById('locationModalBackdrop').hidden = false;
+    setTimeout(() => inp?.focus(), 40);
+  }
+
+  document.getElementById('locationPickerBtn')?.addEventListener('click', openLocationModal);
+  document.getElementById('closeLocationModal')?.addEventListener('click', () => {
+    document.getElementById('locationModalBackdrop').hidden = true;
+  });
+  document.getElementById('locationModalBackdrop')?.addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) e.currentTarget.hidden = true;
+  });
+  document.getElementById('locSearchInput')?.addEventListener('input', renderLocationCards);
+  document.querySelectorAll('#locZoneTabs [data-loc-zone]').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      activeLocZone = tab.dataset.locZone;
+      document.querySelectorAll('#locZoneTabs .loc-zone-tab').forEach((t) => {
+        t.classList.toggle('active', t.dataset.locZone === activeLocZone);
+      });
+      renderLocationCards();
+    });
+  });
+
+  const deliveryAreaSelect = document.getElementById('deliveryArea');
+  if (deliveryAreaSelect) {
+    deliveryAreaSelect.addEventListener('change', () => {
+      selectDeliveryArea(deliveryAreaSelect.value, true);
+    });
+  }
+  syncLocationHeaderLabel();
 
   document.querySelectorAll('[data-view]').forEach((btn) => {
     btn.addEventListener('click', () => switchView(btn.dataset.view));
