@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#008848" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Origin Farm — Siêu thị thực phẩm sạch | Biết rõ nguồn gốc, ăn trọn niềm tin.</title>
+  <meta name="description" content="Siêu thị thực phẩm sạch Origin Farm: Rau củ hữu cơ, thịt mát, hải sản tươi sống chuẩn TCVN VietGAP/GlobalGAP, thanh toán VietQR động, Live Chat 24/7 và đối soát giao dịch minh bạch." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
+  <link rel="stylesheet" href="styles.css?v=20261229m" />
+</head>
+<body>
+  <!-- ==================== SLIM ROLE SWITCHER & DEMO GUIDE BAR ==================== -->
+  <div class="demo-top-bar" id="demoTopBar">
+    <div class="container demo-top-row">
+      <div class="demo-top-left">
+        <span class="demo-tag">Đồ án TMĐT • Chủ đề 4</span>
+        <span class="demo-student">SV: <strong>Nguyễn Thanh Viên</strong></span>
+        <span class="demo-sep">•</span>
+        <span id="demoCurrentRoleText">Đang xem: <strong>Khách vãng lai</strong></span>
+      </div>
+      <div class="demo-top-actions">
+        <button type="button" class="demo-role-btn" id="demoSwitchCustomerBtn">Khách hàng (Nguyễn Thanh Viên)</button>
+        <button type="button" class="demo-role-btn demo-role-admin" id="demoSwitchAdminBtn">Quản trị CSKH (Nguyễn Thanh Viên)</button>
+        <button type="button" class="demo-guide-btn" id="openDemoGuideBtn">Hướng dẫn trải nghiệm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY E-COMMERCE HEADER (BÁCH HÓA XANH STYLE) ==================== -->
+  <header class="site-header">
+    <div class="header-primary">
+      <div class="container header-row">
+        <!-- Brand Logo -->
+        <a href="#store" class="brand" id="navLogo">
+          <span class="brand-mark">
+            <img src="images/logo.jpg" alt="Logo Origin Farm" class="brand-logo-img" />
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Origin Farm</span>
+            <span class="brand-slogan">Biết rõ nguồn gốc, ăn trọn niềm tin.</span>
+          </span>
+        </a>
+
+        <!-- Location Selector (Nha Trang - Khánh Hòa) -->
+        <div class="header-location">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div class="loc-field">
+            <span>Giao lạnh tại Khánh Hòa:</span>
+            <select id="deliveryArea" aria-label="Chọn khu vực giao hàng tại Khánh Hòa">
+              <optgroup label="Nội thành TP. Nha Trang (Ship 15k • Freeship ≥ 250k)">
+                <option value="nt-vh">Nha Trang — P. Vĩnh Hải</option>
+                <option value="nt-vp">Nha Trang — P. Vĩnh Phước</option>
+                <option value="nt-lt">Nha Trang — P. Lộc Thọ</option>
+                <option value="nt-tl">Nha Trang — P. Tân Lập</option>
+                <option value="nt-ph">Nha Trang — P. Phước Hải</option>
+                <option value="nt-pl">Nha Trang — P. Phước Long</option>
+                <option value="nt-vn">Nha Trang — P. Vĩnh Nguyên</option>
+                <option value="nt-vdt">Nha Trang — KĐT Vĩnh Điềm Trung</option>
+                <option value="nt-vng">Nha Trang — Xã Vĩnh Ngọc</option>
+                <option value="nt-pho">Nha Trang — P. Phước Hòa</option>
+              </optgroup>
+              <optgroup label="Lân cận Khánh Hòa (Ship 25k • Freeship ≥ 400k)">
+                <option value="kh-dk">Khánh Hòa — H. Diên Khánh</option>
+                <option value="kh-cl">Khánh Hòa — H. Cam Lâm</option>
+                <option value="kh-nh">Khánh Hòa — TX. Ninh Hòa</option>
+                <option value="kh-cr">Khánh Hòa — TP. Cam Ranh</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+
+        <!-- Search Bar with Live Autocomplete -->
+        <div class="header-search-wrap" id="headerSearchWrap">
+          <form class="header-search" id="headerSearchForm" role="search">
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Tìm rau hữu cơ, thịt mát, cá hồi, tôm sú, sữa, mã lô..."
+              autocomplete="off"
+              aria-label="Tìm kiếm sản phẩm"
+            />
+            <button type="button" class="search-clear" id="clearSearchBtn" hidden aria-label="Xóa từ khóa">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+            <button type="submit" class="search-submit" id="searchSubmitBtn" aria-label="Tìm kiếm">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </button>
+          </form>
+          <div class="search-dropdown" id="searchDropdown" hidden></div>
+        </div>
+
+        <!-- Header Right Actions -->
+        <div class="header-actions">
+          <!-- Account / Auth -->
+          <button type="button" class="hdr-btn" id="openAuthBtn">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span class="hdr-btn-text">
+              <strong id="authUserLabel">Đăng nhập</strong>
+              <small id="authSubLabel">Tài khoản &amp; Đơn</small>
+            </span>
+          </button>
+
+          <!-- Reconciliation Lookup -->
+          <button type="button" class="hdr-btn" data-view="reconcile" id="btnNavReconcile">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/><path d="M9 11h6"/></svg>
+            <span class="hdr-btn-text">
+              <strong>Đối soát lỗi</strong>
+              <small id="pendingReconcileCount">0 phiếu chờ</small>
+            </span>
+          </button>
+
+          <!-- Notification Bell -->
+          <div class="notif-wrap" id="notifWrap">
+            <button type="button" class="hdr-btn notif-bell-btn" id="notifBellBtn" aria-label="Thông báo" aria-expanded="false" title="Thông báo đơn hàng, ưu đãi &amp; hàng mới">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+              <span class="notif-badge" id="notifBadge" hidden>0</span>
+            </button>
+            <div class="notif-dropdown" id="notifDropdown" hidden>
+              <div class="notif-head">
+                <div>
+                  <strong>Thông báo</strong>
+                  <span class="notif-head-sub" id="notifHeadSub">Cập nhật mới nhất</span>
+                </div>
+                <button type="button" class="notif-mark-all" id="markAllNotifReadBtn">Đánh dấu đã đọc</button>
+              </div>
+              <div class="notif-tabs" id="notifFilterTabs">
+                <button type="button" class="notif-tab active" data-notif-filter="all">Tất cả</button>
+                <button type="button" class="notif-tab" data-notif-filter="order">Thanh toán &amp; Đơn</button>
+                <button type="button" class="notif-tab" data-notif-filter="promo">Ưu đãi &amp; Hàng mới</button>
+              </div>
+              <div class="notif-list" id="notifList"></div>
+              <div class="notif-foot">
+                <button type="button" class="notif-foot-btn" id="notifGoPolicyBtn">Xem mã khuyến mãi</button>
+                <button type="button" class="notif-foot-btn" id="notifGoReconcileBtn">Theo dõi đơn &amp; Đối soát</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cart Trigger -->
+          <button type="button" class="cart-btn" id="openCartBtn">
+            <span class="cart-ico-wrap">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+              <span class="cart-badge" id="cartBadgeNum">0</span>
+            </span>
+            <span class="cart-btn-text">
+              <strong>Giỏ hàng</strong>
+              <small id="cartTotalLabel">0đ</small>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub Navigation Bar -->
+    <nav class="sub-nav" aria-label="Điều hướng chính">
+      <div class="container sub-nav-row">
+        <div class="nav-tabs">
+          <button type="button" class="nav-tab active" data-view="store">
+            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M2 7h20"/></svg>
+            Siêu thị thực phẩm sạch
+          </button>
+          <button type="button" class="nav-tab" data-view="certs">
+            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            Chứng nhận ATTP &amp; Truy xuất
+          </button>
+          <button type="button" class="nav-tab" data-view="policy">
+            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+            Khuyến mãi &amp; Đổi trả 24h
+          </button>
+          <button type="button" class="nav-tab" data-view="reconcile">
+            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+            Đối soát giao dịch lỗi
+          </button>
+          <button type="button" class="nav-tab nav-tab-admin" id="adminNavTab" data-view="admin" hidden>
+            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+            Quản trị CSKH &amp; Sao kê
+          </button>
+        </div>
+
+        <div class="sub-nav-right">
+          <span class="trust-inline">
+            <svg class="ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>
+            Chuẩn TCVN &amp; Giao lạnh 2h
+          </span>
+          <button type="button" class="nav-chat-link" id="quickOpenChatHelp">
+            <span class="status-dot"></span> Hỗ trợ trực tuyến
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="container page-main">
+    <!-- ==================== VIEW 1: STOREFRONT (BHX 2-COLUMN LAYOUT) ==================== -->
+    <section id="view-store" class="view-section active">
+      <div class="store-shell">
+        <!-- Left Sticky Category & Filter Sidebar -->
+        <aside class="category-sidebar" aria-label="Danh mục sản phẩm">
+          <div class="sidebar-card">
+            <div class="sidebar-title">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+              DANH MỤC SẢN PHẨM
+            </div>
+            <ul class="cat-menu" id="sidebarCatMenu"></ul>
+          </div>
+
+          <div class="sidebar-card sidebar-filters">
+            <div class="sidebar-subhead">Tiêu chuẩn ATTP</div>
+            <div class="filter-chip-col" id="certRadioList">
+              <label class="filter-opt"><input type="radio" name="certRadio" value="all" checked /> Tất cả tiêu chuẩn</label>
+              <label class="filter-opt"><input type="radio" name="certRadio" value="VietGAP" /> VietGAP (TCVN 11892)</label>
+              <label class="filter-opt"><input type="radio" name="certRadio" value="USDA Organic" /> Hữu cơ (USDA / TCVN 11041)</label>
+              <label class="filter-opt"><input type="radio" name="certRadio" value="GlobalGAP" /> GlobalG.A.P.</label>
+              <label class="filter-opt"><input type="radio" name="certRadio" value="HACCP" /> Chuẩn HACCP</label>
+            </div>
+
+            <div class="sidebar-divider"></div>
+
+            <div class="sidebar-subhead">Hạn sử dụng &amp; Độ tươi</div>
+            <div class="filter-chip-col" id="expiryRadioList">
+              <label class="filter-opt"><input type="radio" name="expiryRadio" value="all" checked /> Mọi hạn sử dụng</label>
+              <label class="filter-opt"><input type="radio" name="expiryRadio" value="today" /> Thu hoạch / Đóng gói hôm nay</label>
+              <label class="filter-opt"><input type="radio" name="expiryRadio" value="short" /> Tươi ngắn ngày (≤ 5 ngày)</label>
+              <label class="filter-opt"><input type="radio" name="expiryRadio" value="long" /> Bảo quản dài ngày (&gt; 5 ngày)</label>
+            </div>
+          </div>
+
+          <div class="sidebar-card sidebar-guarantee">
+            <div class="sg-head">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="#008848" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              Cam kết minh bạch ATTP
+            </div>
+            <p>100% sản phẩm công khai mã lô, giấy kiểm nghiệm và hạn sử dụng theo Nghị định 43/2017/NĐ-CP.</p>
+            <button type="button" class="btn-link-green" data-view="certs">Tra cứu hồ sơ chứng nhận →</button>
+          </div>
+        </aside>
+
+        <!-- Right Main Content Column -->
+        <div class="store-content">
+          <!-- Commercial Hero Banner -->
+          <div class="promo-banner">
+            <img src="images/hero-banner.jpg" alt="Thực phẩm sạch Origin Farm" class="promo-banner-img" />
+            <div class="promo-banner-overlay">
+              <span class="promo-eyebrow">ORIGIN FARM • KHÁNH HÒA</span>
+              <h1>Thực phẩm sạch mỗi ngày<br/><span class="promo-hl">Biết rõ nguồn gốc, ăn trọn niềm tin.</span></h1>
+              <p>Rau củ hữu cơ • Thịt cá tươi sống • Giao lạnh 2 giờ</p>
+              <div class="promo-actions">
+                <a href="#catalogSection" class="btn btn-hero-main">Mua sắm ngay →</a>
+                <button type="button" class="btn btn-hero-glass" id="heroDemoFlowBtn">Thanh toán VietQR động</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact Trust Value Bar -->
+          <div class="value-bar">
+            <div class="value-item">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#008848" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <div><strong>Chuẩn VietGAP &amp; Organic</strong><span>Tra cứu mã lô từng sản phẩm</span></div>
+            </div>
+            <div class="value-item">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#008848" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <div><strong>Công khai NSX &amp; HSD</strong><span>Theo Nghị định 43/2017/NĐ-CP</span></div>
+            </div>
+            <div class="value-item">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#008848" stroke-width="2"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/></svg>
+              <div><strong>VietQR Động NAPAS 24/7</strong><span>Tự điền tiền &amp; mã đơn hàng</span></div>
+            </div>
+            <div class="value-item">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#008848" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <div><strong>Live Chat &amp; Đối soát lỗi</strong><span>Xử lý sự cố giao dịch tức thì</span></div>
+            </div>
+          </div>
+
+          <!-- Daily Fresh Deals Strip -->
+          <section class="panel-block deals-block" id="dealsSection">
+            <div class="block-head">
+              <div class="block-head-left">
+                <h2>TƯƠI MỚI SÁNG NAY — GIÁ TỐT MỖI NGÀY</h2>
+                <span class="sub-badge">Thu hoạch &amp; đóng gói trong ngày</span>
+              </div>
+              <div class="countdown-box">
+                <span>Cập nhật lô lạnh sau:</span>
+                <strong id="freshCountdown">02:45:19</strong>
+              </div>
+            </div>
+            <div class="product-grid grid-4" id="dealsGrid"></div>
+          </section>
+
+          <!-- Main Product Catalog -->
+          <section class="panel-block" id="catalogSection">
+            <div class="catalog-head">
+              <div>
+                <h2 id="catalogHeading">Tất cả thực phẩm sạch</h2>
+                <span class="result-meta" id="resultCount">Đang tải...</span>
+              </div>
+              <div class="catalog-controls">
+                <select id="categoryFilter" class="mobile-only-select" aria-label="Danh mục">
+                  <option value="all">Tất cả danh mục</option>
+                  <option value="rau-cu">Rau củ hữu cơ</option>
+                  <option value="thit-ca">Thịt, cá tươi sống</option>
+                  <option value="trai-cay">Trái cây sạch</option>
+                  <option value="trung-sua-kho">Trứng, sữa &amp; Đồ khô</option>
+                </select>
+                <label for="sortFilter" class="sort-label">Sắp xếp:</label>
+                <select id="sortFilter" aria-label="Sắp xếp sản phẩm">
+                  <option value="featured">Bán chạy &amp; Mới nhất</option>
+                  <option value="price-asc">Giá thấp đến cao</option>
+                  <option value="price-desc">Giá cao đến thấp</option>
+                  <option value="expiry-asc">Ưu tiên đồ tươi ngắn ngày</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="product-grid grid-4" id="productGrid"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: CERTIFICATIONS & TRACEABILITY ==================== -->
+    <section id="view-certs" class="view-section">
+      <div class="panel-block cert-hero-block">
+        <div class="cert-hero-left">
+          <span class="section-kicker">MINH BẠCH NGUỒN GỐC • AN TOÀN THỰC PHẨM</span>
+          <h1>Chứng nhận ATTP &amp; Truy xuất Lô hàng</h1>
+          <p class="muted-lead" style="margin-bottom:10px;">
+            100% sản phẩm tại <strong>Origin Farm</strong> đều có hồ sơ kiểm nghiệm &amp; hạn sử dụng công khai. Bấm vào từng sản phẩm bên dưới để mở phiếu chứng nhận chi tiết.
+          </p>
+          <details class="legal-accordion">
+            <summary>Xem căn cứ pháp lý &amp; hệ thống tiêu chuẩn áp dụng (TCVN • NĐ 15/2018 • NĐ 43/2017)</summary>
+            <div class="legal-accordion-body">
+              <p>Hồ sơ ATTP &amp; nhãn hạn sử dụng tuân thủ: <strong>TCVN 11892-1:2017</strong> (VietGAP trồng trọt), <strong>TCVN 12429:2018–2021</strong> (Thịt mát), <strong>TCVN 11041:2017 / USDA Organic</strong> (Hữu cơ), <strong>GlobalG.A.P. IFA v5.4</strong>, <strong>Nghị định 15/2018/NĐ-CP</strong> (Luật ATTP 55/2010/QH12) và <strong>Nghị định 43/2017/NĐ-CP</strong> về ghi nhãn NSX/HSD.</p>
+              <p class="small-muted" style="margin:4px 0 0;"><em>Lưu ý học thuật: Quy chuẩn &amp; ngưỡng bảo quản tham khảo văn bản thực tế; mã số chứng chỉ và mã lô được mô phỏng đúng cấu trúc định dạng phục vụ đồ án môn Thương mại điện tử.</em></p>
+            </div>
+          </details>
+        </div>
+
+        <div class="trace-panel">
+          <label for="traceCodeInput">Tra cứu nhanh theo Mã lô / Mã chứng nhận / Tên món</label>
+          <form id="traceSearchForm" class="trace-input-row">
+            <input type="text" id="traceCodeInput" placeholder="VD: LOT-DL-2612-K1, VG-LD, cá hồi..." />
+            <button type="submit" class="btn btn-primary" id="traceSearchBtn">Tra cứu</button>
+          </form>
+          <div id="traceResultBox" class="trace-result" hidden></div>
+        </div>
+      </div>
+
+      <div class="cert-filter-bar" id="certFilterBar"></div>
+      <div class="cert-cards-grid" id="certSummaryGrid"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: MODERN FAILED TRANSACTION RECONCILIATION ==================== -->
+    <section id="view-reconcile" class="view-section">
+      <div class="panel-block rec-hero-card">
+        <div class="rec-hero-head">
+          <div>
+            <span class="rec-sla-badge">
+              <svg class="ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              BẢO VỆ GIAO DỊCH 24/7 • XỬ LÝ TRONG 5 PHÚT
+            </span>
+            <h1 class="rec-hero-title">Trung tâm Tra cứu &amp; Đối soát Giao dịch VietQR</h1>
+            <p class="muted-lead" style="margin:4px 0 0;">
+              Xử lý nhanh sự cố <strong>chuyển khoản thành công nhưng hệ thống chưa kịp ghi nhận</strong> do độ trễ Webhook, mất mạng hoặc sai nội dung chuyển khoản.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="recQuickChatBtn">
+            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Hỗ trợ trực tuyến ngay
+          </button>
+        </div>
+
+        <div class="workflow-steps modern-stepper">
+          <div class="wf-step">
+            <div class="wf-icon-num">1</div>
+            <h3>Tiếp nhận yêu cầu</h3>
+            <p>Gửi Mã đơn, Mã bút toán ngân hàng (FT...) và ảnh biên lai.</p>
+          </div>
+          <div class="wf-step">
+            <div class="wf-icon-num">2</div>
+            <h3>Khóa giữ hàng lạnh</h3>
+            <p>Tự động giữ đơn thực phẩm tươi sống, không bị hủy tự động.</p>
+          </div>
+          <div class="wf-step">
+            <div class="wf-icon-num">3</div>
+            <h3>Đối chiếu sao kê</h3>
+            <p>Auto-Match kiểm tra khớp Mã GD &amp; Số tiền trên sao kê thực nhận.</p>
+          </div>
+          <div class="wf-step">
+            <div class="wf-icon-num">4</div>
+            <h3>Khớp lệnh &amp; Báo Chat</h3>
+            <p>Cập nhật <em>Đã thanh toán</em> và gửi xác nhận ngay qua Live Chat.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reconcile-grid">
+        <!-- Left: Modern Ticket Submission Card -->
+        <div class="panel-block rec-card-modern">
+          <div class="rec-card-head">
+            <span class="rec-card-ico">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15h6"/></svg>
+            </span>
+            <div>
+              <h2 class="sub-h2">Gửi phiếu đối soát giao dịch lỗi</h2>
+              <p class="small-muted" style="margin:0;">Dành cho đơn đã bị trừ tiền ngân hàng nhưng vẫn báo "Chờ thanh toán".</p>
+            </div>
+          </div>
+
+          <form id="reconcileForm" class="form-stack">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="recOrderId">Mã đơn hàng *</label>
+                <input type="text" id="recOrderId" required placeholder="VD: OF20261227-1001" />
+              </div>
+              <div class="form-group">
+                <label for="recAmount">Số tiền đã chuyển (VNĐ) *</label>
+                <input type="number" id="recAmount" required placeholder="VD: 197700" min="1000" />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="recBankRef" class="label-with-tip">
+                  <span>Mã giao dịch / Mã tham chiếu</span>
+                  <button type="button" class="tip-toggle-btn" id="toggleBankRefHelp">Gợi ý</button>
+                </label>
+                <input type="text" id="recBankRef" placeholder="VD: FT26359991204" />
+              </div>
+              <div class="form-group">
+                <label for="recBankName">Ngân hàng / Ví chuyển tiền</label>
+                <select id="recBankName">
+                  <option value="Vietcombank">Vietcombank</option>
+                  <option value="MB Bank">MB Bank</option>
+                  <option value="Techcombank">Techcombank</option>
+                  <option value="BIDV">BIDV</option>
+                  <option value="ACB">ACB</option>
+                  <option value="MoMo / ZaloPay / VNPAY">MoMo / ZaloPay / VNPAY</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="bank-ref-help" id="bankRefHelpBox" hidden>
+              <strong>Cách lấy Mã giao dịch trên App Ngân hàng / Ví điện tử:</strong>
+              <ul>
+                <li>Mở App Ngân hàng / Ví → vào <strong>Lịch sử giao dịch</strong> → chọn giao dịch vừa chuyển khoản.</li>
+                <li>Tìm dòng <strong>Mã giao dịch / Mã tham chiếu / Số bút toán</strong> (VD: MB Bank, Techcombank có dạng <code>FT2636...</code>; Vietcombank, BIDV là dãy số 8–12 chữ số; MoMo/ZaloPay xem dòng <em>Mã giao dịch</em>).</li>
+                <li><strong>Không tìm thấy mã?</strong> Bạn có thể để trống ô này và chỉ cần <strong>tải ảnh chụp màn hình biên lai</strong> ở ô bên dưới, CSKH sẽ tự đọc mã giúp bạn!</li>
+              </ul>
+            </div>
+
+            <div class="form-group">
+              <label for="recReason">Nguyên nhân sự cố gặp phải</label>
+              <select id="recReason">
+                <option value="Đã trừ tiền nhưng màn hình QR chưa chuyển trạng thái">Đã trừ tiền nhưng màn hình QR chưa chuyển trạng thái</option>
+                <option value="Quét mã QR nhưng thiếu hoặc sai mã đơn ở nội dung CK">Quét mã QR nhưng thiếu hoặc sai mã đơn ở nội dung CK</option>
+                <option value="Chuyển khoản đúng lúc đồng hồ giữ đơn vừa hết giờ">Chuyển khoản đúng lúc đồng hồ giữ đơn vừa hết giờ</option>
+                <option value="Chuyển khoản trùng 2 lần cho cùng 1 đơn hàng">Chuyển khoản trùng 2 lần cho cùng 1 đơn hàng</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Ảnh chụp màn hình biên lai chuyển khoản (tùy chọn)</label>
+              <label for="recReceiptFile" class="upload-dropzone">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#008848" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                <span><strong>Nhấn để chọn ảnh biên lai</strong> (JPG, PNG) giúp kế toán đối soát nhanh trong 2 phút</span>
+                <input type="file" id="recReceiptFile" accept="image/*" hidden />
+              </label>
+              <div id="recPreviewWrap" class="receipt-preview" hidden></div>
+            </div>
+
+            <div class="form-actions" style="margin-top:4px;">
+              <button type="submit" class="btn btn-primary">Gửi yêu cầu đối soát ngay</button>
+              <button type="button" class="btn btn-secondary" id="fillSampleReconcileBtn">Điền nhanh dữ liệu mẫu</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right: Modern Order Tracking Card -->
+        <div class="panel-block rec-card-modern">
+          <div class="rec-card-head">
+            <span class="rec-card-ico">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </span>
+            <div>
+              <h2 class="sub-h2">Theo dõi Đơn hàng &amp; Tiến độ Đối soát</h2>
+              <p class="small-muted" style="margin:0;">Tự động cập nhật trạng thái ngay khi CSKH đối chiếu sao kê thành công.</p>
+            </div>
+          </div>
+
+          <div class="lookup-bar modern-lookup-bar">
+            <input type="text" id="lookupOrderInput" placeholder="Nhập mã đơn (VD: OF20261225-1001) hoặc mã FT..." />
+            <button type="button" class="btn btn-secondary btn-sm" id="clearLookupBtn">Tất cả</button>
+          </div>
+          <div id="reconcileOrderList" class="order-status-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: ADMIN & CSKH DASHBOARD ==================== -->
+    <section id="view-admin" class="view-section">
+      <div class="panel-block admin-header-row">
+        <div>
+          <span class="section-kicker">KÊNH QUẢN TRỊ DOANH NGHIỆP (MÔI TRƯỜNG MÔ PHỎNG)</span>
+          <h1>Quản trị Đối soát Sao kê &amp; Kênh CSKH 2 chiều</h1>
+          <p class="muted-lead">Nhân viên kiểm tra sao kê ngân hàng thực nhận, khớp lệnh thủ công các đơn lỗi và phản hồi trực tiếp vào khung Live Chat của khách hàng.</p>
+        </div>
+        <div class="admin-kpis" id="adminKpis"></div>
+      </div>
+
+      <div class="admin-grid">
+        <div class="panel-block">
+          <div class="card-head-row">
+            <div>
+              <h2 class="sub-h2">Hàng đợi Ticket Đối soát &amp; Kiểm soát Rủi ro</h2>
+              <p class="small-muted">Chạy Auto-Match để tự động đối chiếu Mã FT &amp; Số tiền trên sao kê, phát hiện biên lai lệch hoặc chưa có tiền về.</p>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-sm btn-primary" id="autoMatchBtn">Chạy Auto-Match sao kê</button>
+              <button type="button" class="btn btn-sm btn-warning" id="simFraudTicketBtn">+ Mẫu lệch sao kê</button>
+              <button type="button" class="btn btn-sm btn-secondary" id="resetDemoDataBtn">Khôi phục mẫu</button>
+            </div>
+          </div>
+          <div id="adminTicketList" class="admin-ticket-list"></div>
+
+          <div class="bank-statement-box">
+            <h3>Sao kê Ngân hàng thực nhận (Mock Bank Statement)</h3>
+            <div class="table-wrap">
+              <table class="mini-table">
+                <thead>
+                  <tr>
+                    <th>Mã GD (FT)</th>
+                    <th>Thời gian</th>
+                    <th>Số tiền</th>
+                    <th>Nội dung nhận được</th>
+                    <th>Trạng thái</th>
+                  </tr>
+                </thead>
+                <tbody id="bankStatementBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-block">
+          <h2 class="sub-h2">Kênh Nhân viên CSKH (Phản hồi Live Chat 2 chiều)</h2>
+          <p class="small-muted mb-14">Tin nhắn gửi tại đây hiển thị tức thì bên khung Live Chat khách hàng (đồng bộ qua BroadcastChannel khi mở 2 tab).</p>
+
+          <div class="form-group" style="margin-bottom:10px;">
+            <label for="agentThreadSelect">Đang hỗ trợ phiên chat của khách hàng:</label>
+            <select id="agentThreadSelect"></select>
+          </div>
+
+          <div class="agent-chat-box">
+            <div class="agent-chat-messages" id="agentChatMessages"></div>
+            <div class="agent-quick-replies">
+              <button type="button" class="chip-btn" data-reply="Chào bạn, Origin Farm đã tiếp nhận yêu cầu. Bộ phận kế toán đang kiểm tra sao kê ngân hàng và sẽ phản hồi trong 2 phút ạ.">Mẫu: Đang kiểm tra sao kê</button>
+              <button type="button" class="chip-btn" data-reply="Origin Farm xác nhận đã nhận đủ số tiền chuyển khoản. Đơn hàng của bạn đã cập nhật 'Đã thanh toán' và đang xuất kho giữ lạnh ạ.">Mẫu: Xác nhận khớp lệnh</button>
+              <button type="button" class="chip-btn" data-reply="Bạn vui lòng gửi giúp mình ảnh biên lai chuyển khoản rõ mã bút toán (FT...) để đối soát nhanh nhé.">Mẫu: Xin ảnh biên lai</button>
+            </div>
+            <form id="agentChatForm" class="agent-chat-input-row">
+              <input type="text" id="agentChatInput" placeholder="Nhập phản hồi của nhân viên CSKH..." required />
+              <button type="submit" class="btn btn-primary btn-sm">Gửi</button>
+            </form>
+          </div>
+
+          <details class="external-widget-config">
+            <summary>Cấu hình tích hợp Live Chat bên thứ 3 (Tawk.to / Crisp) cho môi trường Production</summary>
+            <p class="small-muted">Mặc định dùng Live Chat tích hợp sẵn 24/7 để đảm bảo phản hồi khi chấm offline. Có thể nhập Widget ID để nhúng Tawk.to hoặc Crisp khi vận hành thật.</p>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="extProviderSelect">Nền tảng</label>
+                <select id="extProviderSelect">
+                  <option value="none">Live Chat tích hợp sẵn (Mặc định)</option>
+                  <option value="tawk">Tawk.to Live Chat</option>
+                  <option value="crisp">Crisp Chat</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="extWidgetId">Widget / Property ID</label>
+                <input type="text" id="extWidgetId" placeholder="VD: 65f.../1hp..." />
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm btn-secondary" id="saveExternalWidgetBtn">Lưu cấu hình</button>
+            <span id="extConfigStatus" class="small-muted"></span>
+          </details>
+        </div>
+      </div>
+
+      <!-- MIS Governance Row: FEFO Cold-Chain Monitor + Financial Audit Log -->
+      <div class="admin-grid" style="margin-top:14px;">
+        <div class="panel-block">
+          <h2 class="sub-h2">Giám sát Chuỗi lạnh &amp; Lô hàng FEFO (Hết hạn trước xuất trước)</h2>
+          <p class="small-muted mb-14">Theo dõi nhiệt độ kho lạnh theo thời gian thực và cảnh báo nhóm sản phẩm tươi ngắn ngày (≤ 3 ngày) cần ưu tiên xuất kho.</p>
+          <div class="cold-sensor-bar">
+            <div class="sensor-pill"><span>Kho lạnh Vĩnh Hải</span><strong>2.4°C</strong><small>Chuẩn 2–5°C</small></div>
+            <div class="sensor-pill"><span>Tủ thịt &amp; hải sản mát</span><strong>1.2°C</strong><small>Chuẩn 0–4°C</small></div>
+            <div class="sensor-pill"><span>Xe lạnh giao NT-01</span><strong>3.1°C</strong><small>Ổn định</small></div>
+          </div>
+          <div class="table-wrap" style="max-height:260px;overflow-y:auto;">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Mã lô</th>
+                  <th>Sản phẩm</th>
+                  <th>Tồn kho lạnh</th>
+                  <th>Hạn sử dụng</th>
+                  <th>Ưu tiên FEFO</th>
+                </tr>
+              </thead>
+              <tbody id="adminFefoBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel-block">
+          <h2 class="sub-h2">Nhật ký Kiểm toán Đối soát (Audit Log &amp; SLA)</h2>
+          <p class="small-muted mb-14">Ghi vết toàn bộ thao tác đối chiếu sao kê, duyệt khớp lệnh và cảnh báo sai lệch nhằm đảm bảo kiểm soát nội bộ.</p>
+          <div class="audit-log-list" id="adminAuditLog"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: FULL PRODUCT DETAIL PAGE ==================== -->
+    <section id="view-product-detail" class="view-section">
+      <div id="productDetailContainer"></div>
+    </section>
+
+    <!-- ==================== VIEW 6: PROMOTIONS, SHIPPING & 24H RETURN POLICY ==================== -->
+    <section id="view-policy" class="view-section">
+      <div class="panel-block">
+        <span class="section-kicker">ƯU ĐÃI &amp; CHÍNH SÁCH KHÁCH HÀNG KHÁNH HÒA</span>
+        <h1>Khuyến mãi, Phí giao chuỗi lạnh &amp; Chính sách Đổi trả 24 giờ</h1>
+        <p class="muted-lead">
+          Origin Farm tập trung vận hành chuỗi lạnh chuyên biệt tại <strong>TP. Nha Trang và các huyện/thị thuộc tỉnh Khánh Hòa</strong> để đảm bảo độ tươi sống chuẩn 0–5°C khi giao đến tận tay khách hàng.
+        </p>
+
+        <h2 class="sub-h2" style="margin-top:16px;">1. Mã khuyến mãi đang áp dụng (Tự động trừ tiền trên Mã QR động)</h2>
+        <div class="voucher-grid" id="policyVoucherGrid"></div>
+      </div>
+
+      <div class="reconcile-grid">
+        <div class="panel-block">
+          <h2 class="sub-h2">2. Biểu phí giao hàng giữ lạnh tại Khánh Hòa</h2>
+          <p class="small-muted mb-14">Phí giao hàng tự động tính theo khu vực bạn chọn tại thanh Header phía trên.</p>
+          <div class="table-wrap">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Khu vực giao hàng</th>
+                  <th>Thời gian giao</th>
+                  <th>Phí giao lạnh</th>
+                  <th>Miễn phí ship</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Nội thành cận kho (&lt; 3 km)</strong><br/><span class="small-muted">P. Vĩnh Hải (1.2 km), P. Vĩnh Phước (2.4 km)</span></td>
+                  <td><strong>Siêu tốc 30–55 phút</strong> (Thùng đá gel 0–5°C)</td>
+                  <td><strong>15.000đ</strong></td>
+                  <td><strong class="text-green">Đơn từ 250.000đ</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Nội thành trung tâm (3.5 – 6.5 km)</strong><br/><span class="small-muted">Lộc Thọ, Vĩnh Ngọc, Tân Lập, Phước Hòa, KĐT Vĩnh Điềm Trung</span></td>
+                  <td><strong>50–85 phút</strong> tùy khoảng cách từ Kho lạnh Vĩnh Hải</td>
+                  <td><strong>15.000đ</strong></td>
+                  <td><strong class="text-green">Đơn từ 250.000đ</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Nội thành phía Nam (7 – 10 km)</strong><br/><span class="small-muted">P. Phước Hải (7.2 km), P. Phước Long (8.5 km), P. Vĩnh Nguyên (9.4 km)</span></td>
+                  <td><strong>70–110 phút</strong> (Thùng giữ lạnh chuyên dụng)</td>
+                  <td><strong>15.000đ</strong></td>
+                  <td><strong class="text-green">Đơn từ 250.000đ</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Huyện / Thị lân cận Khánh Hòa (14 – 46 km)</strong><br/><span class="small-muted">Diên Khánh (14.5 km), Cam Lâm (26 km), Ninh Hòa (34 km), Cam Ranh (46 km)</span></td>
+                  <td><strong>Xe lạnh 2 – 4.5 giờ</strong> tùy khoảng cách tuyến</td>
+                  <td><strong>25.000đ</strong></td>
+                  <td><strong class="text-green">Đơn từ 400.000đ</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel-block">
+          <h2 class="sub-h2">3. Chính sách Đổi trả 1-1 &amp; Hoàn tiền trong 24 giờ</h2>
+          <p class="small-muted mb-14">Bảo vệ tuyệt đối quyền lợi người mua đối với thực phẩm tươi sống &amp; hữu cơ.</p>
+          <ul class="policy-list">
+            <li><strong>Đổi mới 1-1 hoặc hoàn tiền 100% trong 24 giờ</strong> kể từ khi nhận hàng nếu rau củ bị dập úng, thịt/hải sản có dấu hiệu không tươi, giao sai nhiệt độ lạnh hoặc không đúng hạn sử dụng công bố.</li>
+            <li><strong>Thủ tục xử lý nhanh qua Live Chat:</strong> Khách hàng chỉ cần chụp 1–2 ảnh sản phẩm gửi trực tiếp vào khung <em>Live Chat 24/7</em> kèm mã đơn hàng — không cần mang hàng ra cửa hàng.</li>
+            <li><strong>Thời gian hoàn tiền / giao bù:</strong> Giao bù miễn phí trong 2 giờ tại nội thành Nha Trang hoặc hoàn tiền về tài khoản ngân hàng trong vòng 24 giờ làm việc.</li>
+          </ul>
+          <div class="form-actions" style="margin-top:12px;">
+            <button type="button" class="btn btn-primary btn-sm" id="policyOpenChatReturnBtn">Yêu cầu đổi trả qua Live Chat</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-view="store">Quay lại mua sắm</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 7: PERSONAL PROFILE PAGE ==================== -->
+    <section id="view-profile" class="view-section">
+      <div class="profile-layout">
+        <!-- Left Account Card -->
+        <aside class="panel-block profile-sidebar">
+          <div class="prof-avatar-row">
+            <div class="prof-avatar" id="profAvatarInitials">NV</div>
+            <div>
+              <span class="cert-pill" id="profRoleBadge">Khách hàng thành viên</span>
+              <h2 class="sub-h2" id="profSideName" style="margin-top:4px;">Nguyễn Thanh Viên</h2>
+              <div class="small-muted" id="profSidePhone">0912345678</div>
+            </div>
+          </div>
+
+          <div class="prof-stats-row">
+            <div class="prof-stat">
+              <strong id="profOrderCount">0</strong>
+              <span>Đơn hàng</span>
+            </div>
+            <div class="prof-stat">
+              <strong id="profTicketCount">0</strong>
+              <span>Phiếu đối soát</span>
+            </div>
+          </div>
+
+          <div class="profile-actions">
+            <button type="button" class="btn btn-admin-demo btn-block btn-sm" id="profGoAdminBtn" hidden>Mở Quản trị CSKH &amp; Sao kê</button>
+            <button type="button" class="btn btn-primary btn-block btn-sm" data-view="store">Tiếp tục mua sắm</button>
+            <button type="button" class="btn btn-secondary btn-block btn-sm" data-view="reconcile">Tra cứu &amp; Đối soát lỗi</button>
+            <button type="button" class="btn btn-secondary btn-block btn-sm" id="profLogoutBtn">Đăng xuất tài khoản</button>
+          </div>
+        </aside>
+
+        <!-- Right Personal Info Form & Recent Orders -->
+        <div class="profile-main-col">
+          <div class="panel-block">
+            <span class="section-kicker">HỒ SƠ TÀI KHOẢN ORIGIN FARM</span>
+            <h1 style="margin-bottom:4px;">Thông tin cá nhân</h1>
+            <p class="small-muted mb-14">Thông tin này được tự động điền khi đặt hàng thanh toán mã QR động VietQR và hỗ trợ đối soát nhanh qua Live Chat.</p>
+
+            <form id="profileUpdateForm" class="form-stack">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="profNameInput">Họ và tên *</label>
+                  <input type="text" id="profNameInput" required placeholder="VD: Nguyễn Thanh Viên" />
+                </div>
+                <div class="form-group">
+                  <label for="profPhoneInput">Số điện thoại / Tài khoản</label>
+                  <input type="text" id="profPhoneInput" readonly style="background:#f8fafc;color:#64748b;" />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="profEmailInput">Email nhận biên lai điện tử</label>
+                  <input type="email" id="profEmailInput" placeholder="VD: nguyenthanhvien@gmail.com" />
+                </div>
+                <div class="form-group">
+                  <label for="profGenderInput">Giới tính</label>
+                  <select id="profGenderInput">
+                    <option value="Nam">Nam</option>
+                    <option value="Nữ">Nữ</option>
+                    <option value="Khác">Khác</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="profAddressInput">Địa chỉ giao hàng giữ lạnh mặc định *</label>
+                <input type="text" id="profAddressInput" required placeholder="Số nhà, đường, phường/xã tại Khánh Hòa..." />
+              </div>
+
+              <div class="form-group">
+                <label for="profNoteInput">Ghi chú giao hàng mặc định</label>
+                <input type="text" id="profNoteInput" placeholder="VD: Gọi điện trước khi giao 10 phút..." />
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Lưu thông tin cá nhân</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel-block">
+            <h2 class="sub-h2">Lịch sử đơn hàng của bạn</h2>
+            <p class="small-muted mb-14">Hiển thị các đơn hàng đã đặt bằng tài khoản này và trạng thái thanh toán VietQR.</p>
+            <div id="profOrdersList" class="order-status-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PROFESSIONAL E-COMMERCE FOOTER ==================== -->
+  <footer class="site-footer">
+    <!-- Footer Service Commitment Strip -->
+    <div class="footer-commit-bar">
+      <div class="container footer-commit-grid">
+        <div class="fc-item">
+          <span class="fc-ico">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <div>
+            <strong>100% Đạt chuẩn ATTP</strong>
+            <span>VietGAP, Organic &amp; GlobalG.A.P.</span>
+          </div>
+        </div>
+        <div class="fc-item">
+          <span class="fc-ico">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </span>
+          <div>
+            <strong>Giao chuỗi lạnh 1–2h</strong>
+            <span>Nội thành Nha Trang &amp; Khánh Hòa</span>
+          </div>
+        </div>
+        <div class="fc-item">
+          <span class="fc-ico">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          </span>
+          <div>
+            <strong>Đổi trả 1-1 trong 24h</strong>
+            <span>Hoàn tiền 100% nếu dập/lỗi HSD</span>
+          </div>
+        </div>
+        <div class="fc-item">
+          <span class="fc-ico">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+          </span>
+          <div>
+            <strong>VietQR Động &amp; Đối soát 24/7</strong>
+            <span>Bảo vệ giao dịch trực tuyến</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Footer Columns -->
+    <div class="container footer-grid">
+      <!-- Col 1: Brand & Trust Seals -->
+      <div>
+        <div class="footer-brand-row">
+          <span class="footer-logo-wrap">
+            <img src="images/logo.jpg" alt="Origin Farm" class="footer-logo-img" />
+          </span>
+          <div>
+            <div class="footer-brand">Origin Farm</div>
+            <p class="footer-slogan">"Biết rõ nguồn gốc, ăn trọn niềm tin."</p>
+          </div>
+        </div>
+        <p class="footer-desc">
+          Hệ thống siêu thị thực phẩm sạch chuỗi lạnh tại TP. Nha Trang – Khánh Hòa. Công khai minh bạch chứng nhận ATTP, hạn sử dụng từng lô hàng và hỗ trợ xử lý sự cố thanh toán theo thời gian thực.
+        </p>
+
+        <div class="footer-cert-heading">Chứng nhận &amp; Cam kết an toàn</div>
+        <div class="footer-trust-seals">
+          <div class="trust-seal seal-attp" title="Cơ sở đủ điều kiện An toàn Thực phẩm theo NĐ 15/2018/NĐ-CP">
+            <span class="seal-check">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <div class="seal-txt">
+              <strong>AN TOÀN THỰC PHẨM</strong>
+              <span>Chuẩn NĐ 15/2018/NĐ-CP</span>
+            </div>
+          </div>
+
+          <div class="trust-seal seal-vietgap" title="Thực hành nông nghiệp tốt TCVN 11892-1:2017">
+            <span class="seal-check">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <div class="seal-txt">
+              <strong>VIETGAP • ORGANIC</strong>
+              <span>TCVN 11892 &amp; TCVN 12429</span>
+            </div>
+          </div>
+
+          <div class="trust-seal seal-bct" title="Mô phỏng dấu tích đã thông báo website TMĐT">
+            <span class="seal-check">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <div class="seal-txt">
+              <strong>ĐÃ THÔNG BÁO</strong>
+              <span>BỘ CÔNG THƯƠNG (Demo)</span>
+            </div>
+          </div>
+
+          <div class="trust-seal seal-ssl" title="Mã hóa bảo mật dữ liệu giao dịch">
+            <span class="seal-check">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect width="14" height="10" x="5" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </span>
+            <div class="seal-txt">
+              <strong>BẢO MẬT SSL/TLS</strong>
+              <span>An toàn giao dịch 256-bit</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Col 2: Product Categories -->
+      <div>
+        <h4>Danh mục thực phẩm</h4>
+        <ul class="footer-links">
+          <li><button type="button" class="link-btn" data-quick-cat="rau-cu">Rau củ hữu cơ Đà Lạt</button></li>
+          <li><button type="button" class="link-btn" data-quick-cat="thit-ca">Thịt mát, cá, hải sản tươi sống</button></li>
+          <li><button type="button" class="link-btn" data-quick-cat="trai-cay">Trái cây sạch VietGAP / GlobalG.A.P.</button></li>
+          <li><button type="button" class="link-btn" data-quick-cat="trung-sua-kho">Trứng gà sạch, sữa thanh trùng</button></li>
+          <li><button type="button" class="link-btn" data-view="certs">Tra cứu mã lô &amp; Chứng nhận ATTP</button></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Customer Support & Policies -->
+      <div>
+        <h4>Hỗ trợ &amp; Chính sách</h4>
+        <ul class="footer-links">
+          <li><button type="button" class="link-btn" data-view="policy">Khuyến mãi &amp; Biểu phí giao lạnh</button></li>
+          <li><button type="button" class="link-btn" data-view="policy">Chính sách đổi trả 1-1 trong 24 giờ</button></li>
+          <li><button type="button" class="link-btn" data-view="reconcile">Tra cứu &amp; Đối soát giao dịch lỗi VietQR</button></li>
+          <li><button type="button" class="link-btn" id="footerAdminPortalBtn">Cổng nội bộ Quản trị CSKH (Admin)</button></li>
+          <li><button type="button" class="link-btn" id="footerOpenChatBtn">Mở Live Chat hỗ trợ trực tuyến</button></li>
+        </ul>
+      </div>
+
+      <!-- Col 4: Contact Hotline & Payment Methods -->
+      <div>
+        <h4>Tổng đài CSKH &amp; Kho lạnh</h4>
+        <div class="footer-hotline-card">
+          <div class="hl-row">
+            <span>Hotline đặt hàng &amp; Khiếu nại:</span>
+            <strong class="hl-number">1900 6868</strong>
+          </div>
+          <div class="hl-meta">Thời gian: 07:00 – 21:30 (Kể cả CN &amp; Lễ)</div>
+          <div class="hl-meta">Email: cskh@originfarm.vn</div>
+          <div class="hl-meta">Kho lạnh: 28 Phạm Văn Đồng, P. Vĩnh Hải, TP. Nha Trang</div>
+        </div>
+
+        <div class="footer-cert-heading" style="margin-top:12px;">Phương thức thanh toán hỗ trợ</div>
+        <div class="payment-badges">
+          <span class="pay-badge pay-vietqr" title="Thanh toán Mã QR động VietQR (Chủ đạo)">
+            <span class="pb-red">Viet</span><span class="pb-navy">QR</span>
+          </span>
+          <span class="pay-badge pay-napas" title="Chuyển khoản nhanh NAPAS 24/7">
+            <span class="pb-navy">napas</span><span class="pb-green">247</span>
+          </span>
+          <span class="pay-badge pay-momo" title="Ví điện tử MoMo">MoMo</span>
+          <span class="pay-badge pay-vnpay" title="Cổng thanh toán VNPAY-QR">
+            <span class="pb-blue">VN</span><span class="pb-red">PAY</span>
+          </span>
+          <span class="pay-badge pay-zalopay" title="Ví ZaloPay">ZaloPay</span>
+          <span class="pay-badge pay-bank" title="Chuyển khoản ngân hàng 24/7">MB / VCB</span>
+          <span class="pay-badge pay-cod" title="Thanh toán tiền mặt khi nhận hàng">COD</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-row">
+        <div>
+          <strong>© 2026 Origin Farm</strong> — Cửa hàng thực phẩm sạch Khánh Hòa. Đồ án học phần Thương mại điện tử • Sinh viên thực hiện: <strong>Nguyễn Thanh Viên</strong> (Ngành Hệ thống thông tin quản lý, Trường Đại học Nha Trang).
+        </div>
+        <div class="footer-bottom-tags">
+          <span>TCVN 11892-1:2017</span>
+          <span>•</span>
+          <span>TCVN 12429-1:2018</span>
+          <span>•</span>
+          <span>Nghị định 43/2017/NĐ-CP</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== AUTH MODAL (ĐĂNG NHẬP / ĐĂNG KÝ) ==================== -->
+  <div class="modal-backdrop" id="authModalBackdrop" hidden>
+    <div class="modal-dialog modal-sm" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+      <button type="button" class="modal-close" id="closeAuthModal" aria-label="Đóng">✕</button>
+      <div id="authGuestPane">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" data-auth-mode="login">Đăng nhập</button>
+          <button type="button" class="auth-tab" data-auth-mode="register">Đăng ký thành viên</button>
+        </div>
+        <h2 id="authModalTitle" class="sub-h2" style="margin-bottom:4px;">Đăng nhập Origin Farm</h2>
+        <div class="auth-require-notice" id="authRequireNotice" hidden></div>
+        <p class="small-muted mb-14">Đăng nhập thành viên để mua hàng, áp mã khuyến mãi, thanh toán VietQR động và theo dõi lộ trình giao lạnh.</p>
+        <form id="authForm" class="form-stack">
+          <div class="form-group" id="authNameGroup" hidden>
+            <label for="authNameInput">Họ và tên *</label>
+            <input type="text" id="authNameInput" placeholder="VD: Nguyễn Thanh Viên" />
+          </div>
+          <div class="form-group">
+            <label for="authPhoneInput">Số điện thoại / Tài khoản *</label>
+            <input type="text" id="authPhoneInput" required placeholder="VD: 0912345678 hoặc admin" />
+          </div>
+          <div class="form-group">
+            <label for="authPasswordInput">Mật khẩu *</label>
+            <input type="password" id="authPasswordInput" required placeholder="Mật khẩu mẫu: 123456" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="authSubmitBtn">Đăng nhập</button>
+
+          <div class="auth-demo-box">
+            <div class="auth-demo-title">Đăng nhập nhanh theo vai trò (Trải nghiệm mô phỏng)</div>
+            <button type="button" class="btn btn-secondary btn-block btn-sm" id="quickDemoLoginBtn">
+              Vai trò Khách hàng: Nguyễn Thanh Viên (0912345678)
+            </button>
+            <button type="button" class="btn btn-admin-demo btn-block btn-sm" id="quickAdminLoginBtn">
+              Vai trò Quản trị CSKH (Admin): Nguyễn Thanh Viên (admin)
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div id="authProfilePane" hidden>
+        <span class="section-kicker" id="profileRoleKicker">TÀI KHOẢN THÀNH VIÊN</span>
+        <h2 class="sub-h2" id="profileUserName">Nguyễn Thanh Viên</h2>
+        <p class="small-muted mb-14" id="profileUserMeta"></p>
+        <div class="profile-actions">
+          <button type="button" class="btn btn-primary btn-block" id="profileOpenPageBtn">Xem &amp; Chỉnh sửa Thông tin cá nhân</button>
+          <button type="button" class="btn btn-admin-demo btn-block" id="profileAdminBtn" hidden>Mở Bảng điều khiển Quản trị CSKH &amp; Sao kê</button>
+          <button type="button" class="btn btn-secondary btn-block" id="profileViewOrdersBtn">Xem đơn hàng &amp; lịch sử đối soát</button>
+          <button type="button" class="btn btn-secondary btn-block" id="logoutBtn">Đăng xuất tài khoản</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CART DRAWER ==================== -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Giỏ hàng" hidden>
+    <div class="drawer-head">
+      <h2>Giỏ hàng của bạn</h2>
+      <button type="button" class="icon-close" id="closeCartBtn" aria-label="Đóng">✕</button>
+    </div>
+    <div class="drawer-body" id="cartItemsContainer"></div>
+    <div class="drawer-foot">
+      <div class="drawer-area-strip" id="drawerAreaStrip"></div>
+
+      <div class="voucher-box">
+        <div class="voucher-input-row">
+          <input type="text" id="voucherInput" placeholder="Nhập mã giảm giá (VD: ORIGINFARM10)..." />
+          <button type="button" class="btn btn-secondary btn-sm" id="applyVoucherBtn">Áp dụng</button>
+        </div>
+        <div class="voucher-chips" id="drawerVoucherChips"></div>
+        <div id="appliedVoucherNote" class="applied-voucher-note" hidden></div>
+      </div>
+
+      <div class="summary-line">
+        <span>Tạm tính</span>
+        <strong id="drawerSubtotal">0đ</strong>
+      </div>
+      <div class="summary-line" id="drawerDiscountRow" hidden>
+        <span>Giảm giá khuyến mãi</span>
+        <strong class="text-green" id="drawerDiscount">-0đ</strong>
+      </div>
+      <div class="summary-line">
+        <span id="drawerShippingLabel">Phí giao giữ lạnh</span>
+        <strong id="drawerShipping">0đ</strong>
+      </div>
+      <div class="summary-line total-line">
+        <span>Tổng thanh toán</span>
+        <strong id="drawerGrandTotal">0đ</strong>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="proceedCheckoutBtn">
+        Đặt hàng &amp; Thanh toán VietQR động
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== PRODUCT DETAIL & CERT MODAL ==================== -->
+  <div class="modal-backdrop" id="productModalBackdrop" hidden>
+    <div class="modal-dialog modal-lg" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+      <button type="button" class="modal-close" id="closeProductModal" aria-label="Đóng">✕</button>
+      <div id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== CHECKOUT & DYNAMIC VIETQR MODAL ==================== -->
+  <div class="modal-backdrop" id="checkoutModalBackdrop" hidden>
+    <div class="modal-dialog modal-xl" role="dialog" aria-modal="true" aria-labelledby="ckTitle">
+      <button type="button" class="modal-close" id="closeCheckoutModal" aria-label="Đóng">✕</button>
+      <div class="checkout-layout">
+        <!-- Step 1: Modern 2-Column Retail Checkout -->
+        <div id="checkoutFormPane" class="checkout-pane">
+          <div class="ck-modern-header">
+            <div>
+              <h2 id="ckTitle" class="ck-modern-title">Xác nhận &amp; Thanh toán</h2>
+              <p class="small-muted" style="margin:2px 0 0;">Kiểm tra thông tin giao lạnh và chọn kênh thanh toán VietQR động.</p>
+            </div>
+            <div class="ck-stepper" aria-label="Tiến trình đặt hàng">
+              <span class="ck-step active"><i>1</i> Xác nhận đơn</span>
+              <span class="ck-step-sep"></span>
+              <span class="ck-step"><i>2</i> Quét VietQR</span>
+              <span class="ck-step-sep"></span>
+              <span class="ck-step"><i>3</i> Giao lạnh &amp; Hóa đơn</span>
+            </div>
+          </div>
+
+          <form id="checkoutForm" class="ck-two-col">
+            <!-- Left Column: Delivery Address, Time Slot, Payment Method -->
+            <div class="ck-left-col">
+              <!-- Section 1: Delivery Address -->
+              <div class="ck-section-card">
+                <div class="ck-sec-title">
+                  <span class="ck-sec-num">1</span>
+                  <span>Thông tin giao nhận chuỗi lạnh</span>
+                </div>
+
+                <!-- Saved Address Card (1-click checkout for logged-in members) -->
+                <div class="ck-saved-addr-card" id="ckSavedAddressCard" hidden>
+                  <div class="ck-sa-left">
+                    <span class="ck-sa-pin">
+                      <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </span>
+                    <div>
+                      <div class="ck-sa-name" id="ckSavedNamePhone">Nguyễn Thanh Viên • 0912345678</div>
+                      <div class="ck-sa-addr" id="ckSavedAddrText">28 Phạm Văn Đồng, P. Vĩnh Hải, TP. Nha Trang</div>
+                      <div class="ck-sa-meta" id="ckSavedAreaMeta">Kho lạnh Vĩnh Hải • Cách kho 1.2 km</div>
+                    </div>
+                  </div>
+                  <button type="button" class="ck-edit-pill" id="ckChangeAddrBtn">Thay đổi</button>
+                </div>
+
+                <!-- Address Inputs (shown for guests or when clicking "Thay đổi") -->
+                <div id="ckAddressInputsWrap" class="form-stack">
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="ckName">Họ và tên người nhận *</label>
+                      <input type="text" id="ckName" required placeholder="VD: Nguyễn Thanh Viên" />
+                    </div>
+                    <div class="form-group">
+                      <label for="ckPhone">Số điện thoại *</label>
+                      <input type="tel" id="ckPhone" required placeholder="VD: 0912345678" />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="ckAddress">Địa chỉ giao hàng chi tiết *</label>
+                    <input type="text" id="ckAddress" required placeholder="Số nhà, đường, phường/xã..." />
+                  </div>
+                  <div>
+                    <button type="button" class="btn btn-secondary btn-xs" id="ckFillSampleBtn">Điền nhanh thông tin mẫu</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section 2: Delivery Slot Cards -->
+              <div class="ck-section-card">
+                <div class="ck-sec-title">
+                  <span class="ck-sec-num">2</span>
+                  <span>Chọn khung giờ giao lạnh (0–5°C)</span>
+                </div>
+                <select id="ckSlot" hidden>
+                  <option value="Giao nhanh trong 2 giờ (Thùng giữ lạnh)">Giao nhanh trong 2 giờ (Thùng giữ lạnh)</option>
+                  <option value="Sáng mai (07:30 - 10:00)">Sáng mai (07:30 - 10:00)</option>
+                  <option value="Chiều nay (15:00 - 18:00)">Chiều nay (15:00 - 18:00)</option>
+                </select>
+                <div class="ck-slot-grid" id="ckSlotCards">
+                  <button type="button" class="ck-option-card active" data-slot-idx="0">
+                    <div class="ck-opt-head">
+                      <strong>Giao ngay (Nhanh nhất)</strong>
+                      <span class="ck-opt-tag">Tươi nhất</span>
+                    </div>
+                    <span class="ck-opt-sub" id="ckFastSlotSub">Giao siêu tốc 30–45 phút • Cách kho 1.2 km</span>
+                  </button>
+                  <button type="button" class="ck-option-card" data-slot-idx="1">
+                    <div class="ck-opt-head">
+                      <strong>Sáng mai (07:30 – 10:00)</strong>
+                    </div>
+                    <span class="ck-opt-sub">Thu hoạch mới 05:00 sáng</span>
+                  </button>
+                  <button type="button" class="ck-option-card" data-slot-idx="2">
+                    <div class="ck-opt-head">
+                      <strong>Chiều nay (15:00 – 18:00)</strong>
+                    </div>
+                    <span class="ck-opt-sub">Xe lạnh giữ nhiệt 0–5°C</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Section 3: Payment Method Brand Cards -->
+              <div class="ck-section-card">
+                <div class="ck-sec-title">
+                  <span class="ck-sec-num">3</span>
+                  <span>Phương thức thanh toán</span>
+                </div>
+                <select id="ckPayMethod" hidden>
+                  <option value="vietqr-mb">VietQR Động — MB Bank / NAPAS 247 (Quét mọi App NH &amp; Ví)</option>
+                  <option value="vietqr-vcb">VietQR Động — Vietcombank (Kênh dự phòng NAPAS 247)</option>
+                  <option value="momo">Ví điện tử MoMo — Quét mã QR động</option>
+                  <option value="vnpay">Cổng VNPAY-QR — Quét mã QR động</option>
+                  <option value="zalopay">Ví điện tử ZaloPay — Quét mã QR động</option>
+                  <option value="cod">Thanh toán tiền mặt khi nhận hàng (COD)</option>
+                </select>
+                <div class="ck-pay-grid" id="ckPayCards">
+                  <button type="button" class="ck-pay-card active" data-pay-val="vietqr-mb">
+                    <span class="ck-pay-badge pay-vietqr"><span class="pb-red">Viet</span><span class="pb-navy">QR</span></span>
+                    <div class="ck-pay-info">
+                      <strong>VietQR • MB Bank <span class="ck-rec-pill">Khuyên dùng</span></strong>
+                      <span>Quét mọi App NH • Tự điền tiền &amp; mã đơn</span>
+                    </div>
+                  </button>
+                  <button type="button" class="ck-pay-card" data-pay-val="vietqr-vcb">
+                    <span class="ck-pay-badge pay-bank">VCB</span>
+                    <div class="ck-pay-info">
+                      <strong>VietQR • Vietcombank</strong>
+                      <span>Kênh dự phòng chuẩn NAPAS 247</span>
+                    </div>
+                  </button>
+                  <button type="button" class="ck-pay-card" data-pay-val="momo">
+                    <span class="ck-pay-badge pay-momo">MoMo</span>
+                    <div class="ck-pay-info">
+                      <strong>Ví điện tử MoMo</strong>
+                      <span>Quét mã QR động liên thông</span>
+                    </div>
+                  </button>
+                  <button type="button" class="ck-pay-card" data-pay-val="vnpay">
+                    <span class="ck-pay-badge pay-vnpay"><span class="pb-blue">VN</span><span class="pb-red">PAY</span></span>
+                    <div class="ck-pay-info">
+                      <strong>Cổng VNPAY-QR</strong>
+                      <span>Quét trực tiếp từ App Ngân hàng</span>
+                    </div>
+                  </button>
+                  <button type="button" class="ck-pay-card" data-pay-val="zalopay">
+                    <span class="ck-pay-badge pay-zalopay">ZaloPay</span>
+                    <div class="ck-pay-info">
+                      <strong>Ví điện tử ZaloPay</strong>
+                      <span>Quét mã QR động liên thông</span>
+                    </div>
+                  </button>
+                  <button type="button" class="ck-pay-card" data-pay-val="cod">
+                    <span class="ck-pay-badge pay-cod">COD</span>
+                    <div class="ck-pay-info">
+                      <strong>Tiền mặt khi nhận hàng</strong>
+                      <span>Kiểm tra độ tươi trước khi thanh toán</span>
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Sticky Order Summary & Primary Submit CTA -->
+            <aside class="ck-right-col">
+              <div class="ck-summary-card">
+                <div class="ck-order-preview" id="ckOrderPreview"></div>
+                <button type="submit" class="btn btn-primary btn-block ck-submit-lg" id="ckSubmitOrderBtn">
+                  Tạo đơn &amp; Sinh mã VietQR động →
+                </button>
+                <div class="ck-trust-note">
+                  <span>✓ Khóa giữ tồn kho lạnh ngay</span>
+                  <span>•</span>
+                  <span>✓ Đối soát lỗi &lt; 5 phút</span>
+                  <span>•</span>
+                  <span>✓ Đổi trả 24h</span>
+                </div>
+              </div>
+            </aside>
+          </form>
+        </div>
+
+        <!-- Step 2: Modern Fintech Dynamic QR Checkout -->
+        <div id="checkoutQrPane" class="checkout-pane" hidden>
+          <div class="qr-modal-top">
+            <div>
+              <h2 class="qr-modal-title">Thanh toán Mã QR động</h2>
+              <p class="small-muted" style="margin:2px 0 0;">Hỗ trợ quét liên thông chuẩn VietQR NAPAS 247 trên mọi App Ngân hàng &amp; Ví điện tử.</p>
+            </div>
+          </div>
+
+          <div class="qr-channel-bar" id="qrChannelSwitcher">
+            <span class="qr-ch-label">Chọn cổng nhận tiền:</span>
+            <div class="qr-ch-pills">
+              <button type="button" class="qr-ch-btn" data-qr-ch="vietqr-mb">VietQR • MB Bank</button>
+              <button type="button" class="qr-ch-btn" data-qr-ch="vietqr-vcb">VietQR • Vietcombank</button>
+              <button type="button" class="qr-ch-btn" data-qr-ch="momo">MoMo</button>
+              <button type="button" class="qr-ch-btn" data-qr-ch="vnpay">VNPAY-QR</button>
+              <button type="button" class="qr-ch-btn" data-qr-ch="zalopay">ZaloPay</button>
+            </div>
+          </div>
+
+          <div class="qr-layout">
+            <!-- Left: Fintech QR Stage -->
+            <div class="qr-card" id="qrCardFrame">
+              <div class="qr-card-accent" id="qrCardAccent"></div>
+              <div class="qr-card-inner">
+                <div class="qr-card-head">
+                  <span class="badge-vietqr" id="qrChannelBadge">VietQR • MB Bank</span>
+                  <span class="qr-timer-pill">
+                    <svg class="ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <strong id="qrCountdownLabel">15:00</strong>
+                  </span>
+                </div>
+                <div class="qr-image-frame">
+                  <img id="dynamicQrImg" alt="Mã QR động VietQR" />
+                  <div id="qrSvgFallback" hidden></div>
+                </div>
+                <p class="qr-scan-tip" id="qrScanTip">Quét bằng App Ngân hàng, MoMo, VNPAY hoặc ZaloPay — <strong>Số tiền &amp; Mã đơn</strong> tự động điền.</p>
+              </div>
+            </div>
+
+            <!-- Right: Clean Fintech Payment Info -->
+            <div class="qr-details">
+              <div class="qr-amount-hero">
+                <div>
+                  <span class="qr-amt-label">Số tiền cần thanh toán</span>
+                  <div class="qr-amt-row">
+                    <strong class="qr-amt-big" id="qrAmountText">0đ</strong>
+                    <button type="button" class="copy-pill" id="copyAmountBtn">Sao chép</button>
+                  </div>
+                </div>
+                <div class="order-status-pill status-waiting" id="qrStatusBanner">
+                  <span class="pulse-dot"></span>
+                  <span id="qrStatusTitle">Chờ xác nhận...</span>
+                </div>
+              </div>
+              <div class="small-muted" id="qrStatusSub" style="margin:-6px 0 10px;">Hệ thống tự động kiểm tra giao dịch qua Webhook mỗi 5 giây.</div>
+
+              <div class="bank-info-box modern-info-box">
+                <div class="bi-row">
+                  <span>Mã đơn hàng</span>
+                  <strong id="qrOrderIdText" class="mono"></strong>
+                </div>
+                <div class="bi-row">
+                  <span>Kênh thụ hưởng</span>
+                  <strong id="qrBankLabelText">MB Bank (NAPAS 247)</strong>
+                </div>
+                <div class="bi-row">
+                  <span>Số tài khoản nhận</span>
+                  <strong><span id="qrAccountNo" class="mono">090123456789</span> <button type="button" class="copy-pill" id="copyAccountBtn">Sao chép</button></strong>
+                </div>
+                <div class="bi-row">
+                  <span>Chủ tài khoản</span>
+                  <strong>CUA HANG THUC PHAM SACH ORIGIN FARM</strong>
+                </div>
+                <div class="bi-row bi-row-memo">
+                  <span>Nội dung CK (tự điền)</span>
+                  <strong><span id="qrAddInfoText" class="mono text-green"></span> <button type="button" class="copy-pill" id="copyMemoBtn">Sao chép</button></strong>
+                </div>
+              </div>
+
+              <div class="demo-sim-panel modern-sim-panel" id="demoSimPanel">
+                <div class="sim-title">Mô phỏng phản hồi Webhook ngân hàng (Môi trường thử nghiệm)</div>
+                <div class="sim-buttons">
+                  <button type="button" class="btn btn-primary btn-sm" id="simSuccessBtn">✓ Giả lập: Thanh toán thành công</button>
+                  <button type="button" class="btn btn-sim-err btn-sm" id="simErrorBtn">⚠ Giả lập: Đã CK nhưng chưa ghi nhận</button>
+                </div>
+              </div>
+
+              <div class="error-escalation-box" id="qrErrorActionBox" hidden>
+                <strong>Phát hiện độ trễ / lỗi ghi nhận giao dịch!</strong>
+                <div class="sim-bank-receipt" id="qrSimBankReceipt"></div>
+                <p>Origin Farm đang giữ ưu tiên đơn hàng tươi sống của bạn. Chọn cách xử lý tức thì:</p>
+                <div class="sim-buttons">
+                  <button type="button" class="btn btn-primary btn-sm" id="openChatFromQrErrorBtn">Báo lỗi qua Live Chat (tự đính kèm mã đơn)</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="openReconcileFromQrBtn">Gửi Ticket Đối soát kèm biên lai</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Order Success & Electronic Invoice -->
+        <div id="checkoutReceiptPane" class="checkout-pane" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LIVE CHAT WIDGET (ANIMATED AVOCADO MASCOT) ==================== -->
+  <div class="chat-launcher-wrap" id="chatLauncherWrap">
+    <div class="chat-mascot-bubble" id="chatMascotBubble">
+      <button type="button" class="mascot-bubble-body" id="chatMascotBubbleBtn">
+        <span class="mascot-bubble-dot"></span>
+        <span id="chatMascotBubbleText">Chào bạn! Hỏi Bé Bơ chọn rau củ tươi nhé 🥑</span>
+      </button>
+      <button type="button" class="mascot-bubble-close" id="dismissMascotBubbleBtn" aria-label="Ẩn gợi ý">×</button>
+    </div>
+
+    <button type="button" class="chat-launcher" id="chatLauncherBtn" aria-label="Mở Live Chat hỗ trợ">
+      <span class="chat-mascot-avatar" aria-hidden="true">
+        <svg class="avocado-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Sprout leaf on top (wiggles) -->
+          <g class="avocado-leaf">
+            <path d="M32 13 C32 7, 38 4, 43 6 C42 11, 37 14, 32 13 Z" fill="#22c55e" stroke="#14532d" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M32 13 C30 8, 25 6, 22 8 C24 12, 28 14, 32 13 Z" fill="#4ade80" stroke="#14532d" stroke-width="1.5" stroke-linejoin="round"/>
+          </g>
+          <!-- Waving little right arm -->
+          <g class="avocado-arm">
+            <path d="M47 36 C53 33, 56 27, 54 23" stroke="#15803d" stroke-width="3.6" stroke-linecap="round"/>
+            <circle cx="54" cy="22.5" r="2.5" fill="#4ade80" stroke="#14532d" stroke-width="1.3"/>
+          </g>
+          <!-- Left tiny arm -->
+          <path d="M17 37 C12 39, 10 42, 11 45" stroke="#15803d" stroke-width="3.4" stroke-linecap="round"/>
+          <!-- Avocado body -->
+          <path d="M32 12 C42 12, 49 24, 50 38 C51 50, 43 58, 32 58 C21 58, 13 50, 14 38 C15 24, 22 12, 32 12 Z" fill="#15803d" stroke="#14532d" stroke-width="1.8"/>
+          <!-- Creamy green flesh -->
+          <path d="M32 16 C39.5 16, 45 26, 46 38 C46.8 47.5, 40.5 54, 32 54 C23.5 54, 17.2 47.5, 18 38 C19 26, 24.5 16, 32 16 Z" fill="#d9f99d"/>
+          <!-- Round warm seed belly -->
+          <circle cx="32" cy="43" r="8.5" fill="#92400e"/>
+          <ellipse cx="29.5" cy="40.2" rx="2.4" ry="1.5" transform="rotate(-25 29.5 40.2)" fill="#d97706" opacity="0.65"/>
+          <!-- Cute CSKH headset band & mic -->
+          <path d="M18 28 C18 17, 46 17, 46 28" stroke="#0f172a" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <rect x="14.5" y="26" width="4.2" height="7" rx="2" fill="#0f172a"/>
+          <rect x="45.3" y="26" width="4.2" height="7" rx="2" fill="#0f172a"/>
+          <path d="M46 32 C44 36, 39 36.5, 36.5 35.8" stroke="#0f172a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <circle cx="36" cy="35.8" r="1.6" fill="#008848"/>
+          <!-- Blinking eyes -->
+          <g class="avocado-eyes">
+            <circle cx="26.5" cy="28.5" r="2.3" fill="#0f172a"/>
+            <circle cx="37.5" cy="28.5" r="2.3" fill="#0f172a"/>
+            <circle cx="25.8" cy="27.7" r="0.8" fill="#ffffff"/>
+            <circle cx="36.8" cy="27.7" r="0.8" fill="#ffffff"/>
+          </g>
+          <!-- Rosy cheeks & smile -->
+          <ellipse cx="22.8" cy="31.5" rx="2.3" ry="1.3" fill="#fb7185" opacity="0.6"/>
+          <ellipse cx="41.2" cy="31.5" rx="2.3" ry="1.3" fill="#fb7185" opacity="0.6"/>
+          <path d="M29 32 Q32 35 35 32" stroke="#0f172a" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="chat-launcher-text">
+        <strong>Live Chat 24/7</strong>
+        <small>Bé Bơ hỗ trợ ngay</small>
+      </span>
+      <span class="chat-unread" id="chatUnreadBadge" hidden>1</span>
+    </button>
+  </div>
+
+  <section class="chat-widget" id="chatWidget" aria-label="Live Chat Origin Farm" hidden>
+    <div class="chat-header">
+      <div class="chat-agent-info">
+        <div class="agent-avatar"><img src="images/logo.jpg" alt="Origin Farm" /></div>
+        <div>
+          <strong>CSKH Origin Farm</strong>
+          <small><span class="status-dot"></span> Trực tuyến • Tư vấn hàng hóa &amp; Giao dịch</small>
+        </div>
+      </div>
+      <div class="chat-header-actions">
+        <button type="button" class="chat-head-btn" id="switchToAgentViewBtn" title="Mở kênh quản trị CSKH" hidden>
+          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+        </button>
+        <button type="button" class="chat-head-btn" id="closeChatBtn" aria-label="Đóng">✕</button>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="chatMessages"></div>
+
+    <div class="chat-quick-actions" id="chatQuickActions">
+      <button type="button" class="quick-chip" data-action="browse-products">Tư vấn hàng hóa</button>
+      <button type="button" class="quick-chip" data-action="vouchers">Mã giảm giá</button>
+      <button type="button" class="quick-chip" data-action="shipping">Phí ship &amp; Giao lạnh</button>
+      <button type="button" class="quick-chip" data-action="check-cert">ATTP &amp; HSD</button>
+      <button type="button" class="quick-chip" data-action="return-policy">Đổi trả 24h</button>
+      <button type="button" class="quick-chip" data-action="lookup-order">Tra cứu đơn</button>
+      <button type="button" class="quick-chip quick-chip-warn" data-action="payment-error">Chuyển tiền không qua / Lỗi QR</button>
+      <button type="button" class="quick-chip" data-action="bank-ref-help">Cách xem mã GD / biên lai</button>
+    </div>
+
+    <form class="chat-input-area" id="chatForm">
+      <label class="attach-btn" title="Đính kèm ảnh biên lai hoặc ảnh sản phẩm">
+        <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+        <input type="file" id="chatFileInput" accept="image/*" hidden />
+      </label>
+      <input
+        type="text"
+        id="chatInput"
+        placeholder="Hỏi giá cá hồi, sữa, phí ship, mã giảm, hoặc mã đơn..."
+        autocomplete="off"
+      />
+      <button type="submit" class="chat-send-btn">Gửi</button>
+    </form>
+  </section>
+
+  <!-- ==================== 30s DEMO & GRADING GUIDE MODAL ==================== -->
+  <div class="modal-backdrop" id="demoGuideBackdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="demoGuideTitle">
+      <button type="button" class="modal-close" id="closeDemoGuideModal" aria-label="Đóng">✕</button>
+      <span class="section-kicker">HƯỚNG DẪN TRẢI NGHIỆM HỆ THỐNG — CHỦ ĐỀ 4</span>
+      <h2 id="demoGuideTitle" class="sub-h2" style="margin-bottom:6px;">Hướng dẫn trải nghiệm các tính năng chính của Origin Farm</h2>
+      <p class="small-muted mb-14">Sinh viên thực hiện: <strong>Nguyễn Thanh Viên</strong> — Ngành Hệ thống thông tin quản lý (Đại học Nha Trang).</p>
+
+      <div class="guide-steps-list">
+        <div class="guide-step-row">
+          <span class="wf-num">Bước 1</span>
+          <div>
+            <strong>Danh mục thực phẩm sạch, Chứng nhận ATTP &amp; Hạn sử dụng</strong>
+            <p class="small-muted" style="margin:3px 0 0;">Lọc theo 4 nhóm thực phẩm bên trái, tìm kiếm không dấu trên Header, bấm vào bất kỳ sản phẩm nào (VD: <em>Cá hồi Na Uy</em>, <em>Cải Kale</em>) để xem trang chi tiết kèm hồ sơ ATTP (TCVN / NĐ 43/2017) &amp; HSD.</p>
+          </div>
+        </div>
+        <div class="guide-step-row">
+          <span class="wf-num">Bước 2</span>
+          <div>
+            <strong>Thanh toán Mã QR động VietQR (tự điền số tiền &amp; mã đơn)</strong>
+            <p class="small-muted" style="margin:3px 0 0;">Bấm nút <em>Khách hàng (Nguyễn Thanh Viên)</em> ở thanh trên cùng → thêm sản phẩm vào giỏ, chọn khu vực Khánh Hòa &amp; áp mã <code>ORIGINFARM10</code> → bấm <em>Thanh toán VietQR động</em>. Quét thử trên App ngân hàng sẽ tự điền đúng số tiền &amp; mã đơn; bấm <em>Giả lập: Thanh toán thành công</em> để xem <strong>Hóa đơn điện tử</strong>.</p>
+          </div>
+        </div>
+        <div class="guide-step-row">
+          <span class="wf-num">Bước 3</span>
+          <div>
+            <strong>Xử lý sự cố giao dịch lỗi &amp; Live Chat đa năng theo thời gian thực</strong>
+            <p class="small-muted" style="margin:3px 0 0;">Tại màn hình QR động, bấm <em>Giả lập: Đã CK nhưng hệ thống chưa ghi nhận</em> → chọn <em>Báo lỗi qua Live Chat</em> hoặc <em>Gửi Ticket Đối soát</em> kèm biên lai. Live Chat cũng hỗ trợ tư vấn giá sản phẩm, mã giảm giá, phí ship và tách riêng lịch sử theo từng tài khoản.</p>
+          </div>
+        </div>
+        <div class="guide-step-row">
+          <span class="wf-num">Bước 4</span>
+          <div>
+            <strong>Phân quyền Quản trị CSKH đối chiếu sao kê &amp; Khớp lệnh</strong>
+            <p class="small-muted" style="margin:3px 0 0;">Bấm nút <em>Quản trị CSKH (Nguyễn Thanh Viên)</em> ở thanh trên cùng (hoặc đăng nhập <code>admin / 123456</code>) → mở tab <em>Quản trị CSKH &amp; Sao kê</em> → đối chiếu mã giao dịch <code>FT...</code> trên bảng sao kê và bấm <em>Đối chiếu sao kê &amp; Khớp lệnh</em>. Hệ thống tự cập nhật đơn sang <em>Đã thanh toán</em> và nhắn báo vào Live Chat khách hàng.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bank-info-box" style="margin-top:12px;">
+        <div class="bi-row"><span>Tài khoản Khách hàng mẫu:</span><strong class="mono">0912345678 / 123456 (Nguyễn Thanh Viên)</strong></div>
+        <div class="bi-row"><span>Tài khoản Quản trị CSKH (Admin):</span><strong class="mono">admin / 123456 (Nguyễn Thanh Viên)</strong></div>
+      </div>
+
+      <div class="form-actions" style="justify-content:flex-end;">
+        <button type="button" class="btn btn-secondary btn-sm" id="guideGoQrDemoBtn">Thử luồng VietQR động ngay</button>
+        <button type="button" class="btn btn-primary btn-sm" id="guideCloseOkBtn">Đã hiểu, bắt đầu xem web</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="data.js?v=20261229k"></script>
+  <script src="app.js?v=20261229k"></script>
+</body>
+</html>
