@@ -93,7 +93,7 @@
         note: 'Gọi trước khi giao 10 phút',
         password: '123456',
         role: 'customer',
-        address: '28 Phạm Văn Đồng, P. Vĩnh Hải, TP. Nha Trang'
+        address: '45 Mai Xuân Thưởng, P. Vĩnh Hải, TP. Nha Trang'
       },
       {
         name: 'Nguyễn Thanh Viên',
@@ -171,16 +171,22 @@
       if (!merged.notificationsByUser || typeof merged.notificationsByUser !== 'object') {
         merged.notificationsByUser = buildDefaultNotifications();
       }
-      // Migrate older demo customer name to Nguyễn Thanh Viên automatically
-      if (merged.currentUser && merged.currentUser.phone === '0912345678' && merged.currentUser.name === 'Nguyễn Văn A') {
-        merged.currentUser.name = 'Nguyễn Thanh Viên';
+      // Migrate older demo customer name & warehouse-duplicate address automatically
+      if (merged.currentUser && merged.currentUser.phone === '0912345678') {
+        if (merged.currentUser.name === 'Nguyễn Văn A') merged.currentUser.name = 'Nguyễn Thanh Viên';
         if (merged.currentUser.email === 'nguyenvana@gmail.com') merged.currentUser.email = 'nguyenthanhvien@gmail.com';
+        if (merged.currentUser.address === '28 Phạm Văn Đồng, P. Vĩnh Hải, TP. Nha Trang') {
+          merged.currentUser.address = '45 Mai Xuân Thưởng, P. Vĩnh Hải, TP. Nha Trang';
+        }
       }
       if (Array.isArray(merged.registeredUsers)) {
         merged.registeredUsers.forEach((u) => {
-          if (u.phone === '0912345678' && u.name === 'Nguyễn Văn A') {
-            u.name = 'Nguyễn Thanh Viên';
+          if (u.phone === '0912345678') {
+            if (u.name === 'Nguyễn Văn A') u.name = 'Nguyễn Thanh Viên';
             if (u.email === 'nguyenvana@gmail.com') u.email = 'nguyenthanhvien@gmail.com';
+            if (u.address === '28 Phạm Văn Đồng, P. Vĩnh Hải, TP. Nha Trang') {
+              u.address = '45 Mai Xuân Thưởng, P. Vĩnh Hải, TP. Nha Trang';
+            }
           }
         });
       }
@@ -832,7 +838,7 @@
       gender: 'Nam',
       note: 'Gọi trước khi giao 10 phút',
       role: 'customer',
-      address: '28 Phạm Văn Đồng, P. Vĩnh Hải, TP. Nha Trang'
+      address: '45 Mai Xuân Thưởng, P. Vĩnh Hải, TP. Nha Trang'
     };
     ensureChatThread('0912345678', 'Nguyễn Thanh Viên');
     saveState();
@@ -2068,7 +2074,7 @@
     const area = getSelectedArea();
     document.getElementById('ckName').value = 'Nguyễn Thanh Viên';
     document.getElementById('ckPhone').value = '0912345678';
-    document.getElementById('ckAddress').value = `28 Phạm Văn Đồng, ${area.label}, Khánh Hòa`;
+    document.getElementById('ckAddress').value = `45 Mai Xuân Thưởng, ${area.label}, Khánh Hòa`;
   }
 
   document.getElementById('proceedCheckoutBtn').addEventListener('click', () => openCheckoutModal(false));
