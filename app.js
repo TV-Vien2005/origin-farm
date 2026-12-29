@@ -1346,6 +1346,50 @@
     switchView('product-detail');
   }
 
+  function findVerifiedPurchaseOrder(productId) {
+    if (!state.currentUser) return null;
+    const u = state.currentUser;
+    return (
+      state.orders.find((o) => {
+        const isPaidOrCod = o.status === 'paid' || o.status === 'cod';
+        if (!isPaidOrCod) return false;
+        const ownsOrder =
+          isAdmin() ||
+          o.phone === u.phone ||
+          (o.customerName || '').toLowerCase() === (u.name || '').toLowerCase();
+        if (!ownsOrder) return false;
+        return Array.isArray(o.items) && o.items.some((i) => i.id === productId);
+      }) || null
+    );
+  }
+
+  function compressImageFileToDataUrl(file, maxDim = 720, quality = 0.78) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height, 1));
+          const w = Math.max(1, Math.round(img.width * scale));
+          const h = Math.max(1, Math.round(img.height * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          try {
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          } catch {
+            resolve(reader.result);
+          }
+        };
+        img.onerror = () => resolve(reader.result);
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
   function renderProductDetailPage(productId) {
     const p = DATA.products.find((item) => item.id === productId);
     if (!p) return;
@@ -1560,21 +1604,41 @@
       </div>
 
       <div class="panel-block pdp-card-modern">
-        <h2 class="sub-h2" style="margin-bottom:12px;">Đánh giá từ khách hàng tại Khánh Hòa (${reviews.length})</h2>
+        <div class="pdp-sec-head">
+          <h2 class="sub-h2">Đánh giá từ khách hàng đã mua (${reviews.length})</h2>
+          <span class="rev-verified-pill">✓ 100% Người mua xác thực</span>
+        </div>
         <div class="pdp-review-list">
           ${reviews
             .map((r) => {
               const ini = escapeHtml((r.user || 'K').trim().slice(0, 1).toUpperCase());
+              const photosHtml =
+                Array.isArray(r.photos) && r.photos.length > 0
+                  ? `<div class="rev-photos-grid">
+                      ${r.photos
+                        .map(
+                          (src, pi) =>
+                            `<button type="button" class="rev-photo-thumb" data-zoom-rev-img="${escapeHtml(src)}" title="Bấm để phóng to ảnh khách chụp">
+                               <img src="${src}" alt="Ảnh đánh giá ${pi + 1}" />
+                             </button>`
+                        )
+                        .join('')}
+                    </div>`
+                  : '';
               return `
                 <div class="pdp-review-item">
                   <div class="pdp-rev-row">
                     <span class="pdp-rev-avatar">${ini}</span>
                     <div style="flex:1;min-width:0;">
-                      <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:3px;flex-wrap:wrap;">
-                        <strong>${escapeHtml(r.user)}</strong>
-                        <span class="small-muted"><span class="pdp-stars">${'★'.repeat(r.rating)}</span> • ${r.date}</span>
+                      <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:3px;flex-wrap:wrap;align-items:center;">
+                        <div>
+                          <strong>${escapeHtml(r.user)}</strong>
+                          <span class="rev-verified-pill">✓ Đã mua hàng${r.orderId ? ` • ${escapeHtml(r.orderId)}` : ''}</span>
+                        </div>
+                        <span class="small-muted"><span class="pdp-stars">${'★'.repeat(r.rating || 5)}</span> • ${r.date}</span>
                       </div>
                       <div style="color:var(--text-sec);">${escapeHtml(r.text)}</div>
+                      ${photosHtml}
                     </div>
                   </div>
                 </div>
@@ -1582,19 +1646,71 @@
             })
             .join('')}
         </div>
-        <form id="pdpReviewForm" class="form-stack">
-          <div class="form-row-2">
-            <div class="form-group">
-              <label for="revNameInput">Tên của bạn</label>
-              <input type="text" id="revNameInput" value="${escapeHtml(state.currentUser?.name || '')}" placeholder="VD: Nguyễn Thanh Viên (P. Vĩnh Hải)" required />
+
+        ${(() => {
+          const verifiedOrder = findVerifiedPurchaseOrder(p.id);
+          if (!verifiedOrder) {
+            return `
+              <div class="pdp-review-locked">
+                <div class="rev-lock-left">
+                  <span class="rev-lock-ico">
+                    <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="14" height="10" x="5" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                  </span>
+                  <div>
+                    <strong>Chỉ khách hàng đã mua sản phẩm này mới được gửi đánh giá &amp; ảnh chụp</strong>
+                    <p>Để đảm bảo đánh giá trung thực 100%, bạn hãy hoàn tất đặt mua &amp; thanh toán (VietQR hoặc COD) sản phẩm <strong>${escapeHtml(p.name)}</strong> để mở khóa khung đánh giá kèm ảnh thực tế.</p>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="revUnlockBuyBtn">
+                  ${state.currentUser ? 'Mua ngay để trải nghiệm & đánh giá' : 'Đăng nhập kiểm tra lịch sử mua'}
+                </button>
+              </div>
+            `;
+          }
+          return `
+            <div class="pdp-review-form-box">
+              <div class="rev-form-head">
+                <div>
+                  <strong style="font-size:13.5px;color:var(--brand-darker);">Viết đánh giá của bạn (kèm ảnh thực tế)</strong>
+                  <span class="rev-verified-pill">✓ Đã mua • Đơn ${escapeHtml(verifiedOrder.orderId)}</span>
+                </div>
+                <div class="rev-star-picker" id="revStarPicker" aria-label="Chọn số sao">
+                  ${[1, 2, 3, 4, 5]
+                    .map(
+                      (s) =>
+                        `<button type="button" class="rev-star-btn active" data-star="${s}" aria-label="${s} sao">★</button>`
+                    )
+                    .join('')}
+                  <span class="rev-star-label" id="revStarLabel">Tuyệt vời (5★)</span>
+                </div>
+              </div>
+              <form id="pdpReviewForm" class="form-stack">
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="revNameInput">Tên hiển thị</label>
+                    <input type="text" id="revNameInput" value="${escapeHtml(state.currentUser?.name || '')}" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="revTextInput">Nhận xét về độ tươi, đóng gói giữ lạnh &amp; giao hàng *</label>
+                    <input type="text" id="revTextInput" placeholder="VD: Hàng rất tươi, thùng đá gel mát lạnh, đúng hạn sử dụng..." required />
+                  </div>
+                </div>
+                <div class="rev-photo-upload-row">
+                  <label class="rev-upload-btn" for="revPhotoInput">
+                    <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                    Thêm ảnh chụp sản phẩm (tối đa 3 ảnh)
+                  </label>
+                  <input type="file" id="revPhotoInput" accept="image/*" multiple hidden />
+                  <span class="small-muted">Hỗ trợ JPG, PNG — ảnh sẽ hiển thị ngay dưới nhận xét của bạn.</span>
+                </div>
+                <div class="rev-preview-list" id="revPreviewList" hidden></div>
+                <div>
+                  <button type="submit" class="btn btn-primary btn-sm">Gửi đánh giá đã xác thực</button>
+                </div>
+              </form>
             </div>
-            <div class="form-group">
-              <label for="revTextInput">Nhận xét về độ tươi &amp; giao hàng</label>
-              <input type="text" id="revTextInput" placeholder="Chia sẻ trải nghiệm mua hàng của bạn..." required />
-            </div>
-          </div>
-          <div><button type="submit" class="btn btn-primary btn-sm">Gửi đánh giá</button></div>
-        </form>
+          `;
+        })()}
       </div>
 
       ${
@@ -1699,24 +1815,115 @@
     document.getElementById('pdpGoCertsBtn').addEventListener('click', () => switchView('certs'));
     document.getElementById('pdpGoPolicyBtn').addEventListener('click', () => switchView('policy'));
 
-    document.getElementById('pdpReviewForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (!requireLogin('gửi đánh giá sản phẩm')) return;
-      const user = document.getElementById('revNameInput').value.trim();
-      const text = document.getElementById('revTextInput').value.trim();
-      if (!user || !text) return;
-      if (!state.customReviews) state.customReviews = {};
-      if (!state.customReviews[p.id]) state.customReviews[p.id] = [];
-      state.customReviews[p.id].unshift({
-        user,
-        rating: 5,
-        date: new Date().toLocaleDateString('vi-VN'),
-        text
+    container.querySelectorAll('[data-zoom-rev-img]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const body = document.getElementById('productModalBody');
+        body.innerHTML = `
+          <div style="text-align:center;">
+            <h2 id="pmTitle" style="margin:0 0 8px;font-size:17px;">Ảnh chụp thực tế từ khách hàng đã mua</h2>
+            <p class="small-muted" style="margin:0 0 12px;">${escapeHtml(p.name)} • Origin Farm Khánh Hòa</p>
+            <img src="${btn.dataset.zoomRevImg}" alt="Ảnh đánh giá phóng to" style="max-width:100%;max-height:70vh;border-radius:10px;border:1px solid var(--border);box-shadow:var(--shadow-sm);" />
+          </div>
+        `;
+        document.getElementById('productModalBackdrop').hidden = false;
       });
-      saveState();
-      showToast('Cảm ơn bạn đã gửi đánh giá sản phẩm!');
-      renderProductDetailPage(p.id);
     });
+
+    const unlockBtn = document.getElementById('revUnlockBuyBtn');
+    if (unlockBtn) {
+      unlockBtn.addEventListener('click', () => {
+        if (!state.currentUser) {
+          requireLogin('kiểm tra lịch sử mua hàng và đánh giá', () => renderProductDetailPage(p.id));
+        } else {
+          document.getElementById('pdpBuyNowBtn')?.click();
+        }
+      });
+    }
+
+    const revForm = document.getElementById('pdpReviewForm');
+    if (revForm) {
+      let selectedRating = 5;
+      let pendingRevPhotos = [];
+      const starLabels = {
+        1: 'Chưa hài lòng (1★)',
+        2: 'Bình thường (2★)',
+        3: 'Hài lòng (3★)',
+        4: 'Rất tốt (4★)',
+        5: 'Tuyệt vời (5★)'
+      };
+
+      const starBtns = container.querySelectorAll('#revStarPicker [data-star]');
+      const starLbl = document.getElementById('revStarLabel');
+      starBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedRating = Number(btn.dataset.star);
+          starBtns.forEach((b) => b.classList.toggle('active', Number(b.dataset.star) <= selectedRating));
+          if (starLbl) starLbl.textContent = starLabels[selectedRating];
+        });
+      });
+
+      const previewList = document.getElementById('revPreviewList');
+      const renderRevPreviews = () => {
+        if (!previewList) return;
+        if (pendingRevPhotos.length === 0) {
+          previewList.hidden = true;
+          previewList.innerHTML = '';
+          return;
+        }
+        previewList.hidden = false;
+        previewList.innerHTML = pendingRevPhotos
+          .map(
+            (src, idx) => `
+            <div class="rev-prev-item">
+              <img src="${src}" alt="Ảnh xem trước ${idx + 1}" />
+              <button type="button" class="rev-prev-del" data-del-rev-photo="${idx}" aria-label="Xóa ảnh">×</button>
+            </div>
+          `
+          )
+          .join('');
+        previewList.querySelectorAll('[data-del-rev-photo]').forEach((delBtn) => {
+          delBtn.addEventListener('click', () => {
+            pendingRevPhotos.splice(Number(delBtn.dataset.delRevPhoto), 1);
+            renderRevPreviews();
+          });
+        });
+      };
+
+      document.getElementById('revPhotoInput')?.addEventListener('change', async (ev) => {
+        const files = Array.from(ev.target.files || []).slice(0, 3 - pendingRevPhotos.length);
+        for (const f of files) {
+          const compressed = await compressImageFileToDataUrl(f, 720, 0.78);
+          if (pendingRevPhotos.length < 3) pendingRevPhotos.push(compressed);
+        }
+        renderRevPreviews();
+        ev.target.value = '';
+      });
+
+      revForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const verifiedOrder = findVerifiedPurchaseOrder(p.id);
+        if (!verifiedOrder) {
+          showToast('Bạn chỉ có thể đánh giá sau khi đã đặt mua & thanh toán sản phẩm này!');
+          return;
+        }
+        const user = document.getElementById('revNameInput').value.trim();
+        const text = document.getElementById('revTextInput').value.trim();
+        if (!user || !text) return;
+        if (!state.customReviews) state.customReviews = {};
+        if (!state.customReviews[p.id]) state.customReviews[p.id] = [];
+        state.customReviews[p.id].unshift({
+          user,
+          rating: selectedRating,
+          date: new Date().toLocaleDateString('vi-VN'),
+          text,
+          orderId: verifiedOrder.orderId,
+          photos: [...pendingRevPhotos]
+        });
+        saveState();
+        showToast('Cảm ơn bạn! Đánh giá đã xác thực mua hàng đã được đăng tải.');
+        renderProductDetailPage(p.id);
+      });
+    }
 
     const relGrid = document.getElementById('pdpRelatedGrid');
     if (relGrid) bindProductCardEvents(relGrid);

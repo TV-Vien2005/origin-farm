@@ -14,7 +14,7 @@
   <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
   <link rel="preload" as="image" href="images/logo.jpg" />
   <link rel="preload" as="image" href="images/hero-banner.jpg" />
-  <link rel="stylesheet" href="styles.css?v=20261229q" />
+  <link rel="stylesheet" href="styles.css?v=20261229r" />
 </head>
 <body>
   <!-- ==================== SLIM ROLE SWITCHER & DEMO GUIDE BAR ==================== -->
@@ -1475,41 +1475,50 @@
     </form>
   </section>
 
-  <!-- ==================== 30s DEMO & GRADING GUIDE MODAL ==================== -->
+  <!-- ==================== MODERN INTERACTIVE EXPERIENCE GUIDE MODAL ==================== -->
   <div class="modal-backdrop" id="demoGuideBackdrop" hidden>
-    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="demoGuideTitle">
+    <div class="modal-dialog modal-guide" role="dialog" aria-modal="true" aria-labelledby="demoGuideTitle">
       <button type="button" class="modal-close" id="closeDemoGuideModal" aria-label="Đóng">✕</button>
-      <span class="section-kicker">HƯỚNG DẪN TRẢI NGHIỆM HỆ THỐNG — CHỦ ĐỀ 4</span>
-      <h2 id="demoGuideTitle" class="sub-h2" style="margin-bottom:6px;">Hướng dẫn trải nghiệm các tính năng chính của Origin Farm</h2>
-      <p class="small-muted mb-14">Sinh viên thực hiện: <strong>Nguyễn Thanh Viên</strong> — Ngành Hệ thống thông tin quản lý (Đại học Nha Trang).</p>
+      <div class="guide-head">
+        <span class="section-kicker">HƯỚNG DẪN TRẢI NGHIỆM HỆ THỐNG — CHỦ ĐỀ 4</span>
+        <h2 id="demoGuideTitle" class="loc-modal-title" style="margin-top:4px;">Khám phá quy trình đầy đủ tại Origin Farm</h2>
+        <p class="small-muted" style="margin:4px 0 0;">Sinh viên thực hiện: <strong>Nguyễn Thanh Viên</strong> — Ngành Hệ thống thông tin quản lý (Trường Đại học Nha Trang).</p>
+      </div>
 
       <div class="guide-steps-list">
         <div class="guide-step-row">
           <span class="wf-num">Bước 1</span>
           <div>
-            <strong>Danh mục thực phẩm sạch, Chứng nhận ATTP &amp; Hạn sử dụng</strong>
-            <p class="small-muted" style="margin:3px 0 0;">Lọc theo 4 nhóm thực phẩm bên trái, tìm kiếm không dấu trên Header, bấm vào bất kỳ sản phẩm nào (VD: <em>Cá hồi Na Uy</em>, <em>Cải Kale</em>) để xem trang chi tiết kèm hồ sơ ATTP (TCVN / NĐ 43/2017) &amp; HSD.</p>
+            <strong>Danh mục sạch, Tồn kho lạnh &amp; Chứng nhận ATTP</strong>
+            <p class="small-muted" style="margin:3px 0 0;">Bấm nút <em>Giao lạnh tại</em> trên Header để chọn phường/xã Khánh Hòa (tự tính khoảng cách &amp; thời gian giao). Mở bất kỳ món nào (VD: <em>Cải Kale</em>, <em>Cá hồi Na Uy</em>, <em>Ba rọi heo mát</em>) để xem <strong>bộ 3 ảnh thực tế</strong>, tồn kho trực tiếp và phiếu kiểm nghiệm ATTP (TCVN / NĐ 43/2017).</p>
           </div>
         </div>
         <div class="guide-step-row">
           <span class="wf-num">Bước 2</span>
           <div>
-            <strong>Thanh toán Mã QR động VietQR (tự điền số tiền &amp; mã đơn)</strong>
-            <p class="small-muted" style="margin:3px 0 0;">Bấm nút <em>Khách hàng (Nguyễn Thanh Viên)</em> ở thanh trên cùng → thêm sản phẩm vào giỏ, chọn khu vực Khánh Hòa &amp; áp mã <code>ORIGINFARM10</code> → bấm <em>Thanh toán VietQR động</em>. Quét thử trên App ngân hàng sẽ tự điền đúng số tiền &amp; mã đơn; bấm <em>Giả lập: Thanh toán thành công</em> để xem <strong>Hóa đơn điện tử</strong>.</p>
+            <strong>Đăng nhập, Thanh toán QR động đa kênh &amp; Lộ trình xe lạnh</strong>
+            <p class="small-muted" style="margin:3px 0 0;">Bấm <em>Khách hàng (Nguyễn Thanh Viên)</em> để đăng nhập (bắt buộc để mua hàng) → thêm giỏ (tự trừ tồn kho) &amp; áp mã <code>ORIGINFARM10</code> → chọn 1 trong 6 cổng (<em>VietQR MB, VCB, MoMo, VNPAY, ZaloPay, COD</em>) → bấm <em>Giả lập: Thanh toán thành công</em> để xem <strong>Hóa đơn điện tử</strong> &amp; bấm <strong>Chạy giả lập đường đi 5 chặng</strong>.</p>
           </div>
         </div>
         <div class="guide-step-row">
           <span class="wf-num">Bước 3</span>
           <div>
-            <strong>Xử lý sự cố giao dịch lỗi &amp; Live Chat đa năng theo thời gian thực</strong>
-            <p class="small-muted" style="margin:3px 0 0;">Tại màn hình QR động, bấm <em>Giả lập: Đã CK nhưng hệ thống chưa ghi nhận</em> → chọn <em>Báo lỗi qua Live Chat</em> hoặc <em>Gửi Ticket Đối soát</em> kèm biên lai. Live Chat cũng hỗ trợ tư vấn giá sản phẩm, mã giảm giá, phí ship và tách riêng lịch sử theo từng tài khoản.</p>
+            <strong>Xử lý sự cố chuyển khoản &amp; Live Chat Bé Bơ 24/7</strong>
+            <p class="small-muted" style="margin:3px 0 0;">Trên màn hình QR, bấm <em>Giả lập: Đã CK nhưng chưa ghi nhận</em> → chọn <em>Báo lỗi qua Live Chat</em> (tự tạo Ticket khóa giữ hàng lạnh) hoặc gửi <em>Form đối soát kèm ảnh biên lai</em>. Ô Live Chat Bé Bơ cũng hướng dẫn chi tiết các bước xử lý khi chuyển tiền không qua.</p>
           </div>
         </div>
         <div class="guide-step-row">
           <span class="wf-num">Bước 4</span>
           <div>
-            <strong>Phân quyền Quản trị CSKH đối chiếu sao kê &amp; Khớp lệnh</strong>
-            <p class="small-muted" style="margin:3px 0 0;">Bấm nút <em>Quản trị CSKH (Nguyễn Thanh Viên)</em> ở thanh trên cùng (hoặc đăng nhập <code>admin / 123456</code>) → mở tab <em>Quản trị CSKH &amp; Sao kê</em> → đối chiếu mã giao dịch <code>FT...</code> trên bảng sao kê và bấm <em>Đối chiếu sao kê &amp; Khớp lệnh</em>. Hệ thống tự cập nhật đơn sang <em>Đã thanh toán</em> và nhắn báo vào Live Chat khách hàng.</p>
+            <strong>Quản trị CSKH: Auto-Match, Chống gian lận, FEFO &amp; Chuông thông báo</strong>
+            <p class="small-muted" style="margin:3px 0 0;">Chuyển sang <em>Quản trị CSKH (Nguyễn Thanh Viên)</em> → chạy <em>Auto-Match sao kê</em> / <em>Duyệt khớp lệnh ngay</em> (hoặc thử <em>+ Mẫu lệch sao kê</em> → <em>Từ chối</em> để tự hoàn trả tồn kho), nhập kho <code>+10</code> trong bảng FEFO → quay lại Khách hàng để nhận <strong>Chuông thông báo 🔔</strong> &amp; mở thẳng Hóa đơn điện tử.</p>
+          </div>
+        </div>
+        <div class="guide-step-row">
+          <span class="wf-num">Bước 5</span>
+          <div>
+            <strong>Đánh giá đã xác thực mua hàng (kèm ảnh chụp thực tế)</strong>
+            <p class="small-muted" style="margin:3px 0 0;">Sau khi đặt mua &amp; thanh toán thành công, mở lại đúng sản phẩm vừa mua để mở khóa khung <strong>Đánh giá đã xác thực</strong>: chọn số sao (1–5★), viết cảm nhận và đính kèm tối đa 3 ảnh chụp thực tế sản phẩm.</p>
           </div>
         </div>
       </div>
@@ -1519,9 +1528,9 @@
         <div class="bi-row"><span>Tài khoản Quản trị CSKH (Admin):</span><strong class="mono">admin / 123456 (Nguyễn Thanh Viên)</strong></div>
       </div>
 
-      <div class="form-actions" style="justify-content:flex-end;">
+      <div class="guide-foot-actions">
         <button type="button" class="btn btn-secondary btn-sm" id="guideGoQrDemoBtn">Thử luồng VietQR động ngay</button>
-        <button type="button" class="btn btn-primary btn-sm" id="guideCloseOkBtn">Đã hiểu, bắt đầu xem web</button>
+        <button type="button" class="btn btn-primary btn-sm" id="guideCloseOkBtn">Đã hiểu, bắt đầu trải nghiệm</button>
       </div>
     </div>
   </div>
@@ -1557,7 +1566,7 @@
 
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
-  <script src="data.js?v=20261229q"></script>
-  <script src="app.js?v=20261229q"></script>
+  <script src="data.js?v=20261229r"></script>
+  <script src="app.js?v=20261229r"></script>
 </body>
 </html>
