@@ -3696,51 +3696,37 @@ h1 {
   margin-left: 6px;
 }
 
-.pdp-review-locked {
+.pdp-review-note {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   flex-wrap: wrap;
   background: #f8fafc;
-  border: 1.5px dashed var(--border-strong);
-  border-radius: 12px;
-  padding: 14px 16px;
-  margin-top: 14px;
-}
-
-.rev-lock-left {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  flex: 1;
-  min-width: 220px;
-}
-
-.rev-lock-ico {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: #ffffff;
   border: 1px solid var(--border);
-  color: var(--brand);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
+  border-radius: 10px;
+  padding: 11px 14px;
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--text-sec);
 }
 
-.rev-lock-left strong {
-  display: block;
-  font-size: 13.5px;
-  color: var(--text);
-  margin-bottom: 2px;
+.pdp-review-note.in-delivery {
+  background: #f0fdf4;
+  border-color: var(--brand-border);
+  color: var(--brand-darker);
 }
 
-.rev-lock-left p {
-  margin: 0;
-  font-size: 12px;
-  color: var(--text-muted);
+.rev-note-text {
+  display: flex;
+  align-items: center;
+  gap: 9px;
   line-height: 1.45;
+}
+
+.rev-note-text svg {
+  color: var(--brand);
+  flex-shrink: 0;
 }
 
 .pdp-review-form-box {

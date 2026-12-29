@@ -1346,21 +1346,27 @@
     switchView('product-detail');
   }
 
-  function findVerifiedPurchaseOrder(productId) {
-    if (!state.currentUser) return null;
+  function getProductReviewEligibility(productId) {
+    if (!state.currentUser) {
+      return { status: 'guest', order: null };
+    }
     const u = state.currentUser;
-    return (
-      state.orders.find((o) => {
-        const isPaidOrCod = o.status === 'paid' || o.status === 'cod';
-        if (!isPaidOrCod) return false;
-        const ownsOrder =
-          isAdmin() ||
-          o.phone === u.phone ||
-          (o.customerName || '').toLowerCase() === (u.name || '').toLowerCase();
-        if (!ownsOrder) return false;
-        return Array.isArray(o.items) && o.items.some((i) => i.id === productId);
-      }) || null
-    );
+    const matchingOrders = state.orders.filter((o) => {
+      const isPaidOrCod = o.status === 'paid' || o.status === 'cod';
+      if (!isPaidOrCod) return false;
+      const ownsOrder = o.phone === u.phone;
+      if (!ownsOrder) return false;
+      return Array.isArray(o.items) && o.items.some((i) => i.id === productId);
+    });
+
+    const deliveredOrder = matchingOrders.find((o) => Number(o.deliveryStage || 0) >= 4);
+    if (deliveredOrder) {
+      return { status: 'delivered', order: deliveredOrder };
+    }
+    if (matchingOrders.length > 0) {
+      return { status: 'in_delivery', order: matchingOrders[0] };
+    }
+    return { status: 'not_purchased', order: null };
   }
 
   function compressImageFileToDataUrl(file, maxDim = 720, quality = 0.78) {
@@ -1648,31 +1654,40 @@
         </div>
 
         ${(() => {
-          const verifiedOrder = findVerifiedPurchaseOrder(p.id);
-          if (!verifiedOrder) {
+          const elig = getProductReviewEligibility(p.id);
+          if (elig.status === 'in_delivery') {
             return `
-              <div class="pdp-review-locked">
-                <div class="rev-lock-left">
-                  <span class="rev-lock-ico">
-                    <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="14" height="10" x="5" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-                  </span>
-                  <div>
-                    <strong>Chỉ khách hàng đã mua sản phẩm này mới được gửi đánh giá &amp; ảnh chụp</strong>
-                    <p>Để đảm bảo đánh giá trung thực 100%, bạn hãy hoàn tất đặt mua &amp; thanh toán (VietQR hoặc COD) sản phẩm <strong>${escapeHtml(p.name)}</strong> để mở khóa khung đánh giá kèm ảnh thực tế.</p>
-                  </div>
+              <div class="pdp-review-note in-delivery">
+                <div class="rev-note-text">
+                  <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                  <span>Đơn <strong class="mono">${escapeHtml(elig.order.orderId)}</strong> đang trên đường giao lạnh — bạn có thể gửi đánh giá sau khi nhận hàng thành công.</span>
                 </div>
-                <button type="button" class="btn btn-primary btn-sm" id="revUnlockBuyBtn">
-                  ${state.currentUser ? 'Mua ngay để trải nghiệm & đánh giá' : 'Đăng nhập kiểm tra lịch sử mua'}
-                </button>
+                <button type="button" class="btn-link-green" id="revTrackOrderBtn" data-track-oid="${escapeHtml(elig.order.orderId)}">Theo dõi đơn hàng →</button>
               </div>
             `;
           }
+          if (elig.status !== 'delivered') {
+            return `
+              <div class="pdp-review-note">
+                <div class="rev-note-text">
+                  <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                  <span>Chỉ khách hàng đã mua và nhận hàng thành công sản phẩm này mới có thể viết đánh giá kèm ảnh.</span>
+                </div>
+                ${
+                  elig.status === 'guest'
+                    ? '<button type="button" class="btn-link-green" id="revLoginLinkBtn">Đăng nhập</button>'
+                    : ''
+                }
+              </div>
+            `;
+          }
+          const verifiedOrder = elig.order;
           return `
             <div class="pdp-review-form-box">
               <div class="rev-form-head">
                 <div>
                   <strong style="font-size:13.5px;color:var(--brand-darker);">Viết đánh giá của bạn (kèm ảnh thực tế)</strong>
-                  <span class="rev-verified-pill">✓ Đã mua • Đơn ${escapeHtml(verifiedOrder.orderId)}</span>
+                  <span class="rev-verified-pill">✓ Đã nhận hàng • Đơn ${escapeHtml(verifiedOrder.orderId)}</span>
                 </div>
                 <div class="rev-star-picker" id="revStarPicker" aria-label="Chọn số sao">
                   ${[1, 2, 3, 4, 5]
@@ -1829,16 +1844,12 @@
       });
     });
 
-    const unlockBtn = document.getElementById('revUnlockBuyBtn');
-    if (unlockBtn) {
-      unlockBtn.addEventListener('click', () => {
-        if (!state.currentUser) {
-          requireLogin('kiểm tra lịch sử mua hàng và đánh giá', () => renderProductDetailPage(p.id));
-        } else {
-          document.getElementById('pdpBuyNowBtn')?.click();
-        }
-      });
-    }
+    document.getElementById('revTrackOrderBtn')?.addEventListener('click', (ev) => {
+      openOrderReceiptModal(ev.currentTarget.dataset.trackOid);
+    });
+    document.getElementById('revLoginLinkBtn')?.addEventListener('click', () => {
+      requireLogin('kiểm tra lịch sử mua hàng và đánh giá', () => renderProductDetailPage(p.id));
+    });
 
     const revForm = document.getElementById('pdpReviewForm');
     if (revForm) {
@@ -1901,11 +1912,12 @@
 
       revForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const verifiedOrder = findVerifiedPurchaseOrder(p.id);
-        if (!verifiedOrder) {
-          showToast('Bạn chỉ có thể đánh giá sau khi đã đặt mua & thanh toán sản phẩm này!');
+        const elig = getProductReviewEligibility(p.id);
+        if (elig.status !== 'delivered' || !elig.order) {
+          showToast('Bạn chỉ có thể đánh giá sau khi đơn hàng sản phẩm này được giao hoàn tất!');
           return;
         }
+        const verifiedOrder = elig.order;
         const user = document.getElementById('revNameInput').value.trim();
         const text = document.getElementById('revTextInput').value.trim();
         if (!user || !text) return;
@@ -2929,6 +2941,9 @@
           renderNotifications();
           renderReconcileView();
           renderDeliveryTracker();
+          if (currentProductId && document.getElementById('view-product-detail').classList.contains('active')) {
+            renderProductDetailPage(currentProductId);
+          }
         });
       });
 
@@ -2950,16 +2965,19 @@
               category: 'order',
               kind: 'payment',
               title: `Giao hàng thành công — Đơn ${order.orderId}!`,
-              body: `Tài xế xe lạnh NT-01 đã giao đơn đến ${routeMeta.destLabel} đạt chuẩn 2.9°C. Bảo hành đổi trả 1-1 trong 24h.`,
+              body: `Tài xế xe lạnh NT-01 đã giao đơn đến ${routeMeta.destLabel} đạt chuẩn 2.9°C. Bạn đã có thể đánh giá sản phẩm kèm ảnh chụp thực tế!`,
               action: { type: 'receipt', value: order.orderId }
             });
           }
-          showToast(`Đơn ${order.orderId} đã giao tận tay khách hàng thành công!`);
+          showToast(`Đơn ${order.orderId} đã giao tận tay — bạn đã có thể đánh giá sản phẩm vừa mua!`);
         }
         saveState();
         renderNotifications();
         renderReconcileView();
         renderDeliveryTracker();
+        if (currentProductId && document.getElementById('view-product-detail').classList.contains('active')) {
+          renderProductDetailPage(currentProductId);
+        }
       };
 
       document.getElementById('dtAutoPlayBtn').addEventListener('click', () => {
