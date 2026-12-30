@@ -14,7 +14,7 @@
   <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
   <link rel="preload" as="image" href="images/logo.jpg" />
   <link rel="preload" as="image" href="images/hero-banner.jpg" />
-  <link rel="stylesheet" href="styles.css?v=20261229s" />
+  <link rel="stylesheet" href="styles.css?v=20261230" />
 </head>
 <body>
   <!-- ==================== SLIM ROLE SWITCHER & DEMO GUIDE BAR ==================== -->
@@ -573,27 +573,6 @@
               <button type="submit" class="btn btn-primary btn-sm">Gửi</button>
             </form>
           </div>
-
-          <details class="external-widget-config">
-            <summary>Cấu hình tích hợp Live Chat bên thứ 3 (Tawk.to / Crisp) cho môi trường Production</summary>
-            <p class="small-muted">Mặc định dùng Live Chat tích hợp sẵn 24/7 để đảm bảo phản hồi khi chấm offline. Có thể nhập Widget ID để nhúng Tawk.to hoặc Crisp khi vận hành thật.</p>
-            <div class="form-row-2">
-              <div class="form-group">
-                <label for="extProviderSelect">Nền tảng</label>
-                <select id="extProviderSelect">
-                  <option value="none">Live Chat tích hợp sẵn (Mặc định)</option>
-                  <option value="tawk">Tawk.to Live Chat</option>
-                  <option value="crisp">Crisp Chat</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="extWidgetId">Widget / Property ID</label>
-                <input type="text" id="extWidgetId" placeholder="VD: 65f.../1hp..." />
-              </div>
-            </div>
-            <button type="button" class="btn btn-sm btn-secondary" id="saveExternalWidgetBtn">Lưu cấu hình</button>
-            <span id="extConfigStatus" class="small-muted"></span>
-          </details>
         </div>
       </div>
 
@@ -1299,6 +1278,11 @@
                 <div class="qr-image-frame">
                   <img id="dynamicQrImg" alt="Mã QR động VietQR" />
                   <div id="qrSvgFallback" hidden></div>
+                  <div class="qr-expired-overlay" id="qrExpiredOverlay" hidden>
+                    <strong>Mã QR đã hết hiệu lực (00:00)</strong>
+                    <span>Vui lòng tạo lại mã mới trước khi quét chuyển khoản.</span>
+                    <button type="button" class="btn btn-primary btn-sm" id="refreshQrBtn">Tạo lại mã QR mới</button>
+                  </div>
                 </div>
                 <p class="qr-scan-tip" id="qrScanTip">Quét bằng App Ngân hàng, MoMo, VNPAY hoặc ZaloPay — <strong>Số tiền &amp; Mã đơn</strong> tự động điền.</p>
               </div>
@@ -1566,7 +1550,7 @@
 
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
-  <script src="data.js?v=20261229s"></script>
-  <script src="app.js?v=20261229s"></script>
+  <script src="data.js?v=20261230"></script>
+  <script src="app.js?v=20261230"></script>
 </body>
 </html>

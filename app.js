@@ -458,6 +458,26 @@
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} ${formatTime(d)}`;
   }
 
+  function formatDateVN(d) {
+    return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+  }
+
+  function generateOrderId() {
+    const d = new Date();
+    const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+    return `OF${ymd}-${Math.floor(1000 + Math.random() * 9000)}`;
+  }
+
+  function getProductDates(p) {
+    const nsx = new Date();
+    const hsd = new Date(nsx.getTime());
+    hsd.setDate(hsd.getDate() + Math.max(1, Number(p?.expiryDays || 3)));
+    return {
+      nsxStr: formatDateVN(nsx),
+      hsdStr: formatDateVN(hsd)
+    };
+  }
+
   function escapeHtml(str) {
     return String(str || '')
       .replace(/&/g, '&amp;')
@@ -526,6 +546,8 @@
       tab.classList.toggle('active', tab.dataset.view === viewName);
     });
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    const chatLauncherWrap = document.getElementById('chatLauncherWrap');
+    if (chatLauncherWrap) chatLauncherWrap.hidden = viewName === 'admin';
     if (viewName === 'reconcile') renderReconcileView();
     if (viewName === 'admin') {
       closeChatWidget();
@@ -804,6 +826,11 @@
                 <span>Mã GD: <strong class="mono">${o.bankRef || 'Chưa có'}</strong></span>
               </div>
               ${o.issueReason ? `<div class="small-muted" style="color:#b45309;margin-top:4px;">Ghi chú sự cố: ${escapeHtml(o.issueReason)}</div>` : ''}
+              ${
+                o.status === 'reconciling'
+                  ? '<div class="rec-sla-inline">⏱ Đang khóa giữ hàng lạnh • Kế toán CSKH đối soát trong &lt; 5 phút</div>'
+                  : ''
+              }
               ${buildOrderCardActionsHtml(o)}
             </div>
           `;
@@ -1411,6 +1438,7 @@
     const saveMoney = p.oldPrice ? p.oldPrice - p.price : 0;
     const reviews = [...(state.customReviews?.[p.id] || []), ...(DATA.defaultReviews || [])];
     const related = DATA.products.filter((x) => x.category === p.category && x.id !== p.id).slice(0, 4);
+    const dates = getProductDates(p);
     const gallery =
       Array.isArray(p.gallery) && p.gallery.length > 0
         ? p.gallery
@@ -1513,10 +1541,10 @@
               <div class="pdp-bento-card">
                 <div class="pdp-bento-head">
                   <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="#008848" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                  Độ tươi &amp; Hạn sử dụng
+                  Độ tươi &amp; Hạn sử dụng (NĐ 43/2017)
                 </div>
                 <div class="pdp-bento-val">${p.expiryText}</div>
-                <div class="pdp-bento-sub">${p.harvestLabel}</div>
+                <div class="pdp-bento-sub">NSX: <strong>${dates.nsxStr}</strong> • HSD: <strong class="price-red">${dates.hsdStr}</strong> (${p.harvestLabel})</div>
               </div>
               <div class="pdp-bento-card">
                 <div class="pdp-bento-head">
@@ -1583,8 +1611,8 @@
             <div class="pdp-spec-item"><span>Tổ chức đánh giá</span><strong>${p.certIssuer}</strong></div>
             <div class="pdp-spec-item"><span>Mã lô thu hoạch (Batch)</span><strong class="mono">${p.lotCode}</strong></div>
             <div class="pdp-spec-item"><span>Vùng trồng / Trang trại</span><strong>${p.origin}</strong></div>
-            <div class="pdp-spec-item"><span>Thu hoạch / Đóng gói</span><strong>${p.harvestLabel}</strong></div>
-            <div class="pdp-spec-item"><span>Hạn sử dụng &amp; Nhiệt độ</span><strong class="price-red">${p.expiryText}</strong></div>
+            <div class="pdp-spec-item"><span>Ngày SX / Thu hoạch (NSX)</span><strong>${dates.nsxStr} (${p.harvestLabel})</strong></div>
+            <div class="pdp-spec-item"><span>Hạn sử dụng (HSD)</span><strong class="price-red">${dates.hsdStr} — ${p.expiryText}</strong></div>
             <div class="pdp-spec-item"><span>Kết quả kiểm nghiệm</span><span>${p.labNote}</span></div>
           </div>
         </div>
@@ -2426,7 +2454,7 @@
     }
 
     const method = document.getElementById('ckPayMethod').value;
-    const orderId = `OF20261227-${Math.floor(1000 + Math.random() * 9000)}`;
+    const orderId = generateOrderId();
     const newOrder = {
       orderId,
       customerName: finalCustomerName,
@@ -2439,15 +2467,18 @@
       deliveryWarehouse: area.warehouse,
       deliveryStage: 0,
       deliverySlot: document.getElementById('ckSlot').value,
-      items: items.map((i) => ({
-        id: i.id,
-        name: i.name,
-        unit: i.unit,
-        lotCode: i.lotCode,
-        expiryText: i.expiryText,
-        price: i.price,
-        qty: i.qty
-      })),
+      items: items.map((i) => {
+        const d = getProductDates(i);
+        return {
+          id: i.id,
+          name: i.name,
+          unit: i.unit,
+          lotCode: i.lotCode,
+          expiryText: `${i.expiryText} (NSX ${d.nsxStr} – HSD ${d.hsdStr})`,
+          price: i.price,
+          qty: i.qty
+        };
+      }),
       itemsSummary: items.map((i) => `${i.name} x${i.qty}`).join(', '),
       subtotal,
       discount,
@@ -2593,6 +2624,10 @@
     document.getElementById('checkoutReceiptPane').hidden = true;
     document.getElementById('demoSimPanel').hidden = false;
     document.getElementById('qrErrorActionBox').hidden = true;
+    const switcher = document.getElementById('qrChannelSwitcher');
+    if (switcher) switcher.hidden = false;
+    const expOv = document.getElementById('qrExpiredOverlay');
+    if (expOv) expOv.hidden = true;
 
     const memo = `ORIGINFARM ${order.orderId}`;
     document.getElementById('qrOrderIdText').textContent = order.orderId;
@@ -2625,6 +2660,8 @@
     clearInterval(qrCountdownInterval);
     qrSecondsLeft = 900;
     const label = document.getElementById('qrCountdownLabel');
+    const expOv = document.getElementById('qrExpiredOverlay');
+    if (expOv) expOv.hidden = true;
     const renderTimer = () => {
       const m = String(Math.floor(qrSecondsLeft / 60)).padStart(2, '0');
       const s = String(qrSecondsLeft % 60).padStart(2, '0');
@@ -2635,9 +2672,22 @@
       if (qrSecondsLeft > 0) {
         qrSecondsLeft -= 1;
         renderTimer();
+        if (qrSecondsLeft === 0) {
+          clearInterval(qrCountdownInterval);
+          if (expOv) expOv.hidden = false;
+          showToast('Mã QR đã hết thời gian giữ đơn (00:00). Bấm "Tạo lại mã QR mới" để tiếp tục.');
+        }
       }
     }, 1000);
   }
+
+  document.getElementById('refreshQrBtn')?.addEventListener('click', () => {
+    const order = state.orders.find((o) => o.orderId === state.activeOrderId);
+    if (!order) return;
+    applyQrChannelToPane(order, order.paymentMethod || 'vietqr-mb');
+    startQrCountdown();
+    showToast('Đã làm mới mã QR động với thời hạn 15 phút.');
+  });
 
   function updateQrStatusBanner(status) {
     const banner = document.getElementById('qrStatusBanner');
@@ -3337,6 +3387,8 @@
     saveState();
     updateQrStatusBanner('payment_error');
     document.getElementById('demoSimPanel').hidden = true;
+    const switcher = document.getElementById('qrChannelSwitcher');
+    if (switcher) switcher.hidden = true;
     const simReceiptEl = document.getElementById('qrSimBankReceipt');
     if (simReceiptEl) {
       simReceiptEl.innerHTML = `Biên lai từ App Ngân hàng (mô phỏng): Đã trừ <strong>${formatMoney(
@@ -3389,6 +3441,7 @@
     const p = DATA.products.find((item) => item.id === productId);
     if (!p) return;
     const isAnimal = p.category === 'thit-ca' || p.category === 'trung-sua-kho';
+    const dates = getProductDates(p);
     const body = document.getElementById('productModalBody');
     body.innerHTML = `
       <div class="cert-modal-sheet" id="printableCertSheet">
@@ -3422,7 +3475,7 @@
               <div class="pdp-spec-item"><span>Quy chuẩn áp dụng</span><strong>${p.certStandard}</strong></div>
               <div class="pdp-spec-item"><span>Đơn vị đánh giá</span><strong>${p.certIssuer}</strong></div>
               <div class="pdp-spec-item"><span>Nguồn gốc / Vùng trồng</span><strong>${p.origin}</strong></div>
-              <div class="pdp-spec-item"><span>Hạn sử dụng &amp; Bảo quản</span><strong class="price-red">${p.expiryText}</strong></div>
+              <div class="pdp-spec-item"><span>Ngày SX &amp; Hạn sử dụng</span><strong class="price-red">NSX ${dates.nsxStr} • HSD ${dates.hsdStr} (${p.expiryText})</strong></div>
               <div class="pdp-spec-item"><span>Kết luận kiểm nghiệm</span><span>${p.labNote}</span></div>
             </div>
           </div>
@@ -3603,7 +3656,7 @@
         : state.orders;
     const targetOrder =
       scoped.find((o) => o.status === 'payment_error' || o.status === 'waiting_payment') || scoped[0];
-    document.getElementById('recOrderId').value = targetOrder ? targetOrder.orderId : `OF20261228-${Math.floor(1000 + Math.random() * 8999)}`;
+    document.getElementById('recOrderId').value = targetOrder ? targetOrder.orderId : generateOrderId();
     document.getElementById('recAmount').value = targetOrder ? targetOrder.total : 197700;
     document.getElementById('recBankRef').value =
       targetOrder?.bankRef || `FT${Math.floor(26360110000 + Math.random() * 88888)}`;
@@ -3728,6 +3781,11 @@
               <span>Mã GD: <strong class="mono">${o.bankRef || 'Chưa có'}</strong></span>
             </div>
             ${o.issueReason ? `<div class="small-muted" style="color:#b45309;margin-top:4px;">Sự cố: ${o.issueReason}</div>` : ''}
+            ${
+              o.status === 'reconciling'
+                ? '<div class="rec-sla-inline">⏱ Đang khóa giữ hàng lạnh • Kế toán CSKH đối soát trong &lt; 5 phút</div>'
+                : ''
+            }
             <div class="order-progress-mini">
               <span class="op-step done">✓ Tạo đơn</span>
               <span>›</span>
@@ -4181,7 +4239,7 @@
   });
 
   document.getElementById('simFraudTicketBtn').addEventListener('click', () => {
-    const oid = `OF20261228-${Math.floor(5000 + Math.random() * 4000)}`;
+    const oid = generateOrderId();
     const tid = `TK-${Math.floor(9000 + Math.random() * 900)}`;
     const fakeRef = `FT-CHUAVE-${Math.floor(100 + Math.random() * 899)}`;
     state.orders.unshift({
@@ -4887,18 +4945,6 @@
     btn.addEventListener('click', () => {
       document.getElementById('agentChatInput').value = btn.dataset.reply;
     });
-  });
-
-  document.getElementById('saveExternalWidgetBtn').addEventListener('click', () => {
-    const provider = document.getElementById('extProviderSelect').value;
-    const id = document.getElementById('extWidgetId').value.trim();
-    state.externalWidget = { provider, id };
-    saveState();
-    document.getElementById('extConfigStatus').textContent =
-      provider === 'none'
-        ? 'Đang dùng Live Chat tích hợp sẵn 24/7.'
-        : `Đã lưu cấu hình ${provider.toUpperCase()} (${id || 'chưa nhập ID'}).`;
-    showToast('Đã lưu cấu hình kênh Live Chat.');
   });
 
   // ==================== COUNTDOWN & RENDER ALL ====================

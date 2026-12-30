@@ -3866,6 +3866,51 @@ h1 {
   object-fit: cover;
 }
 
+/* ==================== QR EXPIRATION OVERLAY & RECONCILE SLA PILL ==================== */
+.qr-image-frame {
+  position: relative;
+}
+
+.qr-expired-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  text-align: center;
+  border-radius: 10px;
+  z-index: 5;
+}
+
+.qr-expired-overlay strong {
+  color: var(--danger);
+  font-size: 14px;
+}
+
+.qr-expired-overlay span {
+  font-size: 12px;
+  color: var(--text-sec);
+}
+
+.rec-sla-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
 .chat-launcher-text {
   display: flex;
   flex-direction: column;
